@@ -121,10 +121,10 @@
   .qrLink { font-size: 11px; color: var(--muted); word-break: break-all; margin: 14px 0; }
   .qrActions { display: flex; gap: 8px; justify-content: center; }
   @media print {
-    body * { visibility: hidden; }
-    .qrModal, .qrModal * { visibility: visible; }
-    .qrOverlay { position: absolute; inset: 0; background: #fff; }
-    .qrActions { display: none; }
+    body > *:not(#qrOverlay) { display: none !important; }
+    #qrOverlay { position: static !important; display: block !important; background: none !important; padding: 0 !important; }
+    .qrModal { margin: 40px auto; box-shadow: none; }
+    .qrActions { display: none !important; }
   }
   .page-header { position: sticky; top: 0; z-index: 20; background: var(--bg); margin: -20px -16px 16px; padding: 20px 16px 0; border-bottom: 1px solid var(--border); }
   .page-header h1 { margin: 0 0 2px; }
