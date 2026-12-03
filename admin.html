@@ -118,6 +118,7 @@
     max-width: 320px; width: 100%;
   }
   .qrName { font-size: 18px; font-weight: 700; margin-bottom: 14px; }
+  .qrGuide { font-size: 13px; color: var(--ink); line-height: 1.7; text-align: left; margin: 16px 0 0; }
   .qrLink { font-size: 11px; color: var(--muted); word-break: break-all; margin: 14px 0; }
   .qrActions { display: flex; gap: 8px; justify-content: center; }
   @media print {
@@ -318,6 +319,7 @@
   <div class="qrModal">
     <div id="qrName" class="qrName"></div>
     <div id="qrCanvasWrap"></div>
+    <p class="qrGuide">このQRコードをスマートフォンのカメラで読み取ってください。<br>出勤した日に「出勤しました」ボタンを押すだけで記録できます。<br>わからないことがあれば、事務局までお問い合わせください。</p>
     <div id="qrLink" class="qrLink"></div>
     <div class="qrActions">
       <button class="btn btn-primary" onclick="window.print()">印刷する</button>
