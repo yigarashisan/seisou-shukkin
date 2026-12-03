@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>清掃出勤管理 - 管理者ページ</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
 <style>
   :root {
     --bg: #F5F0E5;
@@ -108,6 +109,23 @@
   .audNum { font-size: 13px; font-weight: 600; }
   .audHours { font-size: 10px; color: var(--muted); min-height: 12px; }
   .copybtn { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 12px; cursor: pointer; }
+  .qrOverlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100;
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+  }
+  .qrModal {
+    background: #fff; border-radius: 16px; padding: 28px; text-align: center;
+    max-width: 320px; width: 100%;
+  }
+  .qrName { font-size: 18px; font-weight: 700; margin-bottom: 14px; }
+  .qrLink { font-size: 11px; color: var(--muted); word-break: break-all; margin: 14px 0; }
+  .qrActions { display: flex; gap: 8px; justify-content: center; }
+  @media print {
+    body * { visibility: hidden; }
+    .qrModal, .qrModal * { visibility: visible; }
+    .qrOverlay { position: absolute; inset: 0; background: #fff; }
+    .qrActions { display: none; }
+  }
   .page-header { position: sticky; top: 0; z-index: 20; background: var(--bg); margin: -20px -16px 16px; padding: 20px 16px 0; border-bottom: 1px solid var(--border); }
   .page-header h1 { margin: 0 0 2px; }
   .page-header .sub { margin: 0 0 14px; }
@@ -296,6 +314,18 @@
 
 </div>
 
+<div id="qrOverlay" class="qrOverlay" style="display:none;" onclick="if (event.target === this) closeQrCode();">
+  <div class="qrModal">
+    <div id="qrName" class="qrName"></div>
+    <div id="qrCanvasWrap"></div>
+    <div id="qrLink" class="qrLink"></div>
+    <div class="qrActions">
+      <button class="btn btn-primary" onclick="window.print()">印刷する</button>
+      <button class="copybtn" onclick="closeQrCode()">閉じる</button>
+    </div>
+  </div>
+</div>
+
 <script src="supabase-config.js"></script>
 <script>
 let employees = [];
@@ -482,6 +512,7 @@ function renderEmployees() {
       <div style="display:flex; gap:6px;">
         <button class="copybtn" onclick="editEmployeeCode('${emp.id}', '${emp.code ?? ''}')">コード編集</button>
         <button class="copybtn" onclick="copyLink('${emp.slug}')">リンクをコピー</button>
+        <button class="copybtn" onclick="showQrCode('${emp.slug}')">QRコード</button>
         <button class="btn btn-danger btn-small" onclick="deleteEmployee('${emp.id}')">削除</button>
       </div>
     </div>
@@ -932,6 +963,25 @@ async function deleteAssignment(id) {
 function copyLink(slug) {
   const link = personalLink(slug);
   navigator.clipboard.writeText(link).then(() => alert('リンクをコピーしました')).catch(() => prompt('コピーしてください', link));
+}
+
+function showQrCode(slug) {
+  const emp = employees.find((e) => e.slug === slug);
+  const link = personalLink(slug);
+  document.getElementById('qrName').textContent = emp ? `${emp.name} さん` : '';
+  document.getElementById('qrLink').textContent = link;
+  const wrap = document.getElementById('qrCanvasWrap');
+  wrap.innerHTML = '';
+  const canvas = document.createElement('canvas');
+  wrap.appendChild(canvas);
+  QRCode.toCanvas(canvas, link, { width: 220, margin: 1 }, (err) => {
+    if (err) wrap.innerHTML = '<p class="empty">QRコードを作成できませんでした</p>';
+  });
+  document.getElementById('qrOverlay').style.display = 'flex';
+}
+
+function closeQrCode() {
+  document.getElementById('qrOverlay').style.display = 'none';
 }
 
 function localDateStr(x) {
