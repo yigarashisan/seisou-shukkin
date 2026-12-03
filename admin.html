@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>清掃出勤管理 - 管理者ページ</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/lib/browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
   :root {
     --bg: #F5F0E5;
@@ -972,11 +972,11 @@ function showQrCode(slug) {
   document.getElementById('qrLink').textContent = link;
   const wrap = document.getElementById('qrCanvasWrap');
   wrap.innerHTML = '';
-  const canvas = document.createElement('canvas');
-  wrap.appendChild(canvas);
-  QRCode.toCanvas(canvas, link, { width: 220, margin: 1 }, (err) => {
-    if (err) wrap.innerHTML = '<p class="empty">QRコードを作成できませんでした</p>';
-  });
+  try {
+    new QRCode(wrap, { text: link, width: 220, height: 220 });
+  } catch (e) {
+    wrap.innerHTML = '<p class="empty">QRコードを作成できませんでした</p>';
+  }
   document.getElementById('qrOverlay').style.display = 'flex';
 }
 
