@@ -73,8 +73,9 @@
     min-width: 110px;
   }
   .empty { color: var(--muted); font-size: 13px; padding: 10px 0; }
-  .month-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .month-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
   .month-row button { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  .month-row button.btn-primary { background: var(--brown); border-color: var(--brown); color: #fff; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
   th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #F3EFE4; }
   th { color: var(--muted); font-weight: 600; font-size: 11px; }
@@ -263,6 +264,8 @@
   <button onclick="changeMonth(-1)">‹ 前月</button>
   <strong id="monthLabel"></strong>
   <button onclick="changeMonth(1)">翌月 ›</button>
+  <button class="btn btn-primary" onclick="exportSummaryCsv()">集計書出し</button>
+  <button class="btn btn-primary" onclick="exportDailyCsv()">データ書出し</button>
 </div>
 <div class="card" id="summaryCard">
   <table>
@@ -271,10 +274,6 @@
     </thead>
     <tbody id="summaryBody"></tbody>
   </table>
-</div>
-<div style="display:flex; gap:8px; margin-bottom: 10px;">
-  <button class="copybtn" onclick="exportSummaryCsv()">集計をCSVで保存</button>
-  <button class="copybtn" onclick="exportDailyCsv()">日ごとの記録をCSVで保存</button>
 </div>
 <p class="meta" style="margin-top:-6px;">ファイルメーカー用に、コードの先頭の英字(E001→001など)は取り除いて出力します</p>
 <div class="card" id="summaryDetail" style="display:none; margin-top:10px;"></div>
