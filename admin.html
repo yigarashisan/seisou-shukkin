@@ -272,6 +272,11 @@
     <tbody id="summaryBody"></tbody>
   </table>
 </div>
+<div style="display:flex; gap:8px; margin-bottom: 10px;">
+  <button class="copybtn" onclick="exportSummaryCsv()">集計をCSVで保存</button>
+  <button class="copybtn" onclick="exportDailyCsv()">日ごとの記録をCSVで保存</button>
+</div>
+<p class="meta" style="margin-top:-6px;">ファイルメーカー用に、コードの先頭の英字(E001→001など)は取り除いて出力します</p>
 <div class="card" id="summaryDetail" style="display:none; margin-top:10px;"></div>
 </div>
 
@@ -960,7 +965,7 @@ async function renderSummary() {
   const endLabel = `${Number(end.slice(5, 7))}月${Number(end.slice(8, 10))}日`;
   document.getElementById('monthLabel').textContent = `${viewMonth.getFullYear()}年${viewMonth.getMonth() + 1}月分(${startLabel}〜${endLabel})`;
   const [{ data: records, error }, { data: reimbData, error: reimbError }, { data: confirmData, error: confirmError }] = await Promise.all([
-    sb.from('attendance_records').select('*, employees(name, code), locations(name)').gte('date', start).lte('date', end),
+    sb.from('attendance_records').select('*, employees(name, code), locations(name, code)').gte('date', start).lte('date', end),
     sb.from('reimbursements').select('*').gte('date', start).lte('date', end),
     sb.from('period_confirmations').select('*').eq('period_end', end),
   ]);
@@ -995,6 +1000,7 @@ async function renderSummary() {
         name: r.employees?.name ?? '?',
         code: r.employees?.code ?? '',
         location: r.locations?.name ?? '?',
+        locationCode: r.locations?.code ?? '',
         days: 0,
         hours: 0,
         hasNotes: false,
@@ -1009,15 +1015,20 @@ async function renderSummary() {
   const tbody = document.getElementById('summaryBody');
   if (byEmployeeLocation.size === 0) {
     tbody.innerHTML = '<tr><td colspan="9" class="empty">この月の記録はまだありません</td></tr>';
+    summaryRows = [];
     return;
   }
-  tbody.innerHTML = Array.from(byEmployeeLocation.values())
+  summaryRows = Array.from(byEmployeeLocation.values())
     .sort((a, b) => byCode(a, b) || a.location.localeCompare(b.location))
+    .map((e) => ({
+      ...e,
+      reimbTotal: reimbByEmployee.get(e.employeeId) || 0,
+      confirmation: confirmByEmployee.get(e.employeeId) || null,
+    }));
+  tbody.innerHTML = summaryRows
     .map((e) => {
-      const reimbTotal = reimbByEmployee.get(e.employeeId);
-      const confirmation = confirmByEmployee.get(e.employeeId);
-      const confirmCell = confirmation
-        ? `<span class="auditOk">✓</span>${confirmation.note ? '<br><span class="flag">あり</span>' : ''}`
+      const confirmCell = e.confirmation
+        ? `<span class="auditOk">✓</span>${e.confirmation.note ? '<br><span class="flag">あり</span>' : ''}`
         : '-';
       return `
     <tr>
@@ -1026,7 +1037,7 @@ async function renderSummary() {
       <td>${e.location}</td>
       <td>${e.days}日</td>
       <td>${e.hours.toFixed(1)}時間</td>
-      <td>${reimbTotal ? reimbTotal.toLocaleString() + '円' : '-'}</td>
+      <td>${e.reimbTotal ? e.reimbTotal.toLocaleString() + '円' : '-'}</td>
       <td>${confirmCell}</td>
       <td>${e.hasNotes ? '<span class="flag">あり</span>' : '-'}</td>
       <td><button class="copybtn" onclick="showRowDetail('${e.employeeId}', '${e.locationId}')">詳細</button></td>
@@ -1038,6 +1049,71 @@ async function renderSummary() {
 let summaryRecords = [];
 let summaryReimbursements = [];
 let summaryConfirmations = [];
+let summaryRows = [];
+
+// ファイルメーカー用CSV出力。コードの先頭についている英字(E001→001など)は
+// ファイルメーカー側の管理番号と合わせるため取り除く
+function stripCodePrefix(code) {
+  return (code || '').replace(/^[A-Za-z]+/, '');
+}
+
+function csvEscape(v) {
+  const s = String(v ?? '');
+  if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+
+function downloadCsv(filename, rows) {
+  const content = rows.map((row) => row.map(csvEscape).join(',')).join('\r\n');
+  const blob = new Blob(['﻿' + content], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function exportDailyCsv() {
+  if (summaryRecords.length === 0) { alert('この期間の記録がありません'); return; }
+  const header = ['従業員コード', '従業員名', '場所コード', '場所名', '日付', '区分', '開始時刻', '終了時刻', '休憩(分)', '時間', '理由'];
+  const rows = summaryRecords
+    .slice()
+    .sort((a, b) => byCode(a.employees ?? {}, b.employees ?? {}) || a.date.localeCompare(b.date))
+    .map((r) => [
+      stripCodePrefix(r.employees?.code),
+      r.employees?.name ?? '',
+      stripCodePrefix(r.locations?.code),
+      r.locations?.name ?? '',
+      r.date,
+      r.is_standard ? '通常' : '変更',
+      r.is_standard ? '' : (r.actual_start_time ?? ''),
+      r.is_standard ? '' : (r.actual_end_time ?? ''),
+      r.is_standard ? '' : (r.actual_break_minutes ?? ''),
+      r.hours,
+      r.is_standard ? '' : (r.reason ?? ''),
+    ]);
+  downloadCsv(`出勤記録_${viewMonth.getFullYear()}年${viewMonth.getMonth() + 1}月分.csv`, [header, ...rows]);
+}
+
+function exportSummaryCsv() {
+  if (summaryRows.length === 0) { alert('この期間の記録がありません'); return; }
+  const header = ['従業員コード', '従業員名', '場所コード', '場所名', '出勤日数', '合計時間', '立替金合計', '確認', '備考'];
+  const rows = summaryRows.map((e) => [
+    stripCodePrefix(e.code),
+    e.name,
+    stripCodePrefix(e.locationCode),
+    e.location,
+    e.days,
+    e.hours.toFixed(1),
+    e.reimbTotal || 0,
+    e.confirmation ? '確認済み' : '未確認',
+    e.hasNotes ? 'あり' : '',
+  ]);
+  downloadCsv(`今月の集計_${viewMonth.getFullYear()}年${viewMonth.getMonth() + 1}月分.csv`, [header, ...rows]);
+}
 
 function showRowDetail(employeeId, locationId) {
   const rows = summaryRecords
