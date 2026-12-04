@@ -346,7 +346,7 @@ function renderCalendarHtml() {
     <div class="calWrap">
       <div class="calNav">
         <button class="calNavBtn" onclick="changePeriod(-1)">‹ 前の期間</button>
-        <div class="calTitle">${formatPeriodLabel()}の記録</div>
+        <div class="calTitle">${wareki(periodStart)} 〜<br>${wareki(periodEnd)}</div>
         <button class="calNavBtn" onclick="changePeriod(1)" ${isCurrentPeriod() ? 'disabled' : ''}>次の期間 ›</button>
       </div>
       <div class="calGrid calHead">${WEEKDAY_LABELS.map((w, i) => `<div class="calHeadCell ${i === 0 ? 'calSun' : i === 6 ? 'calSat' : ''}">${w}</div>`).join('')}</div>
@@ -510,8 +510,8 @@ async function renderConfirmInto(container) {
     <div class="card">
       <div class="locName">${selectedAssignment.location_name}</div>
       <div class="locHours">${isToday ? '' : dateLbl + ' ・ '}通常: ${timeRangeLabel(selectedAssignment)}</div>
-      <button class="bigbtn" onclick="recordStandard()">出勤しました</button>
-      <button class="linklike" id="toggleCorrect" onclick="toggleCorrectForm()">時間が違う場合はこちら</button>
+      <button class="bigbtn" onclick="recordStandard()">時間通り出勤</button>
+      <button class="locChoice" id="toggleCorrect" onclick="toggleCorrectForm()" style="margin-top:10px; text-align:center;">時間を変更して出勤</button>
       <div id="correctForm" style="display:none;" class="correctForm">
         <label>開始時刻</label>
         <input id="actualStart" type="time" value="${selectedAssignment.start_time ?? ''}" />
@@ -523,9 +523,9 @@ async function renderConfirmInto(container) {
         <textarea id="reason" rows="2" placeholder="例: ゴミが多かったため延長"></textarea>
         <button class="bigbtn" onclick="recordCorrected()">この内容で記録する</button>
       </div>
+      ${myAssignments.length > 1 ? `<button class="locChoice" style="margin-top:10px; text-align:center;" onclick="renderChoiceInto(document.getElementById('daySection'), myAssignments)">別の場所に出勤</button>` : ''}
       ${reimbursementSectionHtml()}
     </div>
-    ${myAssignments.length > 1 ? `<button class="linklike" onclick="renderChoiceInto(document.getElementById('daySection'), myAssignments)">別の場所を記録する</button>` : ''}
   `;
 }
 
