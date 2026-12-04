@@ -488,8 +488,8 @@ async function renderConfirmInto(container) {
         <div class="doneIcon">✅</div>
         <div class="doneMsg">${dateLbl}の記録は入力済みです</div>
         <div class="doneSub">${selectedAssignment.location_name} / ${recordDetailLabel(existing, selectedAssignment)}</div>
-        ${isPeriodLocked() ? '' : `<button class="linklike" onclick="deleteRecord('${existing.id}')">この記録を取り消す</button>`}
         ${reimbursementSectionHtml()}
+        ${isPeriodLocked() ? '' : `<button class="locChoice" style="margin-top:10px; text-align:center;" onclick="deleteRecord('${existing.id}')">この記録を取り消す</button>`}
       </div>
       ${myAssignments.length > 1 ? `<button class="linklike" onclick="renderChoiceInto(document.getElementById('daySection'), myAssignments)">別の場所を記録する</button>` : ''}
     `;
@@ -690,7 +690,7 @@ function reimbursementSectionHtml() {
   }
   if (isPeriodLocked()) return '';
   return `
-    <button class="linklike" id="toggleReimb" onclick="toggleReimbForm()">買い物があった場合はこちら</button>
+    <button class="locChoice" id="toggleReimb" onclick="toggleReimbForm()" style="margin-top:10px; text-align:center;">買い物があった場合はこちら</button>
     <div id="reimbForm" style="display:none;" class="correctForm">
       <label>金額(円)</label>
       <input id="reimbAmount" type="number" step="1" min="0" placeholder="例: 500" />
