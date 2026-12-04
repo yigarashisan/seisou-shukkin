@@ -53,6 +53,8 @@
     cursor: pointer;
   }
   .bigbtn:active { opacity: 0.85; }
+  .bigbtn.submitBtn { background: var(--brown); }
+  .periodCard { border: 2px solid var(--brown); }
   .locChoice {
     display: block;
     width: 100%;
@@ -97,6 +99,8 @@
   .doneMsg { text-align: center; font-size: 16px; font-weight: 700; margin-bottom: 4px; }
   .doneSub { text-align: center; font-size: 13px; color: var(--muted); }
   .sectionTitle { font-size: 12px; color: var(--muted); font-weight: 600; margin: 24px 0 8px; }
+  .historyDetails { margin: 24px 0 8px; }
+  .historyDetails summary { cursor: pointer; color: var(--brown); font-size: 13px; font-weight: 600; }
   .histRow {
     display: flex; justify-content: space-between; align-items: center;
     padding: 10px 0; border-bottom: 1px solid #F3EFE4; font-size: 13px;
@@ -495,7 +499,7 @@ async function renderConfirmInto(container) {
   if (isPeriodLocked()) {
     container.innerHTML = `
       <div class="card">
-        <div class="doneSub">${dateLbl}は未記録ですが、この期間はすでに確定済みのため記録できません。必要な場合は管理者にご連絡ください。</div>
+        <div class="doneSub">${dateLbl}は未記録ですが、この期間はすでに出勤簿を提出済みのため記録できません。必要な場合は管理者にご連絡ください。</div>
       </div>
       ${myAssignments.length > 1 ? `<button class="linklike" onclick="renderChoiceInto(document.getElementById('daySection'), myAssignments)">別の場所を記録する</button>` : ''}
     `;
@@ -608,7 +612,7 @@ function isPeriodLocked() {
 
 function blockIfLocked() {
   if (!isPeriodLocked()) return false;
-  alert('この期間はすでに確定済みのため、変更できません。訂正が必要な場合は管理者にご連絡ください。');
+  alert('この期間はすでに出勤簿を提出済みのため、変更できません。訂正が必要な場合は管理者にご連絡ください。');
   return true;
 }
 
@@ -629,19 +633,19 @@ function renderPeriodConfirmHtml() {
     const when = new Date(periodConfirmation.confirmed_at);
     const whenLabel = `${when.getMonth() + 1}月${when.getDate()}日`;
     return `
-      <div class="sectionTitle">期間の確認</div>
-      <div class="card">
-        <div class="doneSub" style="text-align:left;">✅ ${whenLabel}に確定済みです${periodConfirmation.note ? '<br>メモ: ' + periodConfirmation.note : ''}</div>
+      <div class="sectionTitle">出勤簿提出</div>
+      <div class="card periodCard">
+        <div class="doneSub" style="text-align:left;">✅ ${whenLabel}に提出済みです${periodConfirmation.note ? '<br>メモ: ' + periodConfirmation.note : ''}</div>
       </div>
     `;
   }
   return `
-    <div class="sectionTitle">期間の確認</div>
-    <div class="card">
-      <p class="locHours" style="text-align:left; margin-bottom:10px;">${formatPeriodLabel()}の内容に間違いがなければ確定してください。確定後は内容を変更できなくなります。お知らせしたいことがあれば、メモ欄にご記入ください。</p>
+    <div class="sectionTitle">出勤簿提出(締め日のみ)</div>
+    <div class="card periodCard">
+      <p class="locHours" style="text-align:left; margin-bottom:10px;">${formatPeriodLabel()}の内容に間違いがなければ、締め日に提出してください。提出後は内容を変更できなくなります。お知らせしたいことがあれば、メモ欄にご記入ください。</p>
       <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">メモ(任意)</label>
       <textarea id="periodNote" rows="2" placeholder="例)〇月〇日と〇月〇日をAさんと交代" style="width:100%;border:1px solid var(--border);border-radius:8px;padding:10px;font-size:14px;margin-bottom:10px;background:var(--field);font-family:inherit;"></textarea>
-      <button class="bigbtn" onclick="confirmPeriod()">この期間の内容に間違いありません</button>
+      <button class="bigbtn submitBtn" onclick="confirmPeriod()">出勤簿提出</button>
     </div>
   `;
 }
@@ -725,26 +729,28 @@ function renderReimbursementHtml() {
 function renderHistoryHtml() {
   if (recent.length === 0) return '';
   return `
-    <div class="sectionTitle">最近の記録</div>
-    <div class="card">
-      ${recent.map((r) => {
-        const recordDow = new Date(r.date + 'T00:00:00').getDay();
-        const asg = myAssignments.find((a) => a.location_id === r.location_id && a.day_of_week === recordDow)
-          ?? myAssignments.find((a) => a.location_id === r.location_id);
-        const detail = recordDetailLabel(r, asg);
-        return `
-        <div class="histRow">
-          <div>
-            <div class="histDate">${r.date}</div>
-            <div class="histDetail">${r.locations?.name ?? ''} / ${detail}</div>
+    <details class="historyDetails">
+      <summary>最近の記録</summary>
+      <div class="card" style="margin-top:8px;">
+        ${recent.map((r) => {
+          const recordDow = new Date(r.date + 'T00:00:00').getDay();
+          const asg = myAssignments.find((a) => a.location_id === r.location_id && a.day_of_week === recordDow)
+            ?? myAssignments.find((a) => a.location_id === r.location_id);
+          const detail = recordDetailLabel(r, asg);
+          return `
+          <div class="histRow">
+            <div>
+              <div class="histDate">${r.date}</div>
+              <div class="histDetail">${r.locations?.name ?? ''} / ${detail}</div>
+            </div>
+            <div class="histActions">
+              <button onclick="deleteRecord('${r.id}')">取消</button>
+            </div>
           </div>
-          <div class="histActions">
-            <button onclick="deleteRecord('${r.id}')">取消</button>
-          </div>
-        </div>
-      `;
-      }).join('')}
-    </div>
+        `;
+        }).join('')}
+      </div>
+    </details>
   `;
 }
 
