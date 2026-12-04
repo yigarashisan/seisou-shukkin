@@ -68,18 +68,22 @@
     cursor: pointer;
     text-align: left;
   }
-  .smallBtn {
-    flex: 1;
+  .closeX {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
     background: var(--field);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--brown);
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1;
     cursor: pointer;
-    font-family: inherit;
-    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
   .linklike {
     display: block;
@@ -497,15 +501,13 @@ async function renderConfirmInto(container) {
   const dateLbl = isToday ? '本日' : dateLabel(selectedDate);
   if (existing) {
     container.innerHTML = `
-      <div class="card">
+      <div class="card" style="position:relative;">
+        ${isPeriodLocked() ? '' : `<button class="closeX" onclick="deleteRecord('${existing.id}')" aria-label="記録の取消">✕</button>`}
         <div class="doneIcon">✅</div>
         <div class="doneMsg">${dateLbl}の記録は入力済みです</div>
         <div class="doneSub">${selectedAssignment.location_name} / ${recordDetailLabel(existing, selectedAssignment)}</div>
         ${reimbursementStatusHtml()}
-        <div style="display:flex; gap:8px; margin-top:10px;">
-          ${(!reimbursementForDate(selectedDate) && !isPeriodLocked()) ? `<button class="smallBtn" id="toggleReimb" onclick="toggleReimbForm()">立替金</button>` : ''}
-          ${isPeriodLocked() ? '' : `<button class="smallBtn" onclick="deleteRecord('${existing.id}')">記録の取消</button>`}
-        </div>
+        ${(!reimbursementForDate(selectedDate) && !isPeriodLocked()) ? `<button class="locChoice" id="toggleReimb" onclick="toggleReimbForm()" style="margin-top:10px; text-align:center;">立替金の入力</button>` : ''}
         ${reimbursementFormHtml()}
       </div>
       ${myAssignments.length > 1 ? `<button class="linklike" onclick="renderChoiceInto(document.getElementById('daySection'), myAssignments)">別の場所を記録する</button>` : ''}
