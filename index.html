@@ -72,13 +72,13 @@
     position: absolute;
     top: 12px;
     right: 12px;
-    width: 30px;
-    height: 30px;
+    width: 90px;
+    height: 90px;
     border-radius: 50%;
     border: none;
-    background: var(--field);
-    color: var(--muted);
-    font-size: 14px;
+    background: var(--coral);
+    color: #fff;
+    font-size: 40px;
     line-height: 1;
     cursor: pointer;
     display: flex;
@@ -507,7 +507,7 @@ async function renderConfirmInto(container) {
         <div class="doneMsg">${dateLbl}の記録は入力済みです</div>
         <div class="doneSub">${selectedAssignment.location_name} / ${recordDetailLabel(existing, selectedAssignment)}</div>
         ${reimbursementStatusHtml()}
-        ${(!reimbursementForDate(selectedDate) && !isPeriodLocked()) ? `<button class="locChoice" id="toggleReimb" onclick="toggleReimbForm()" style="margin-top:10px; text-align:center;">立替金の入力</button>` : ''}
+        ${(!reimbursementForDate(selectedDate) && !isPeriodLocked()) ? `<button class="locChoice" id="toggleReimb" onclick="toggleReimbForm()" style="margin: 10px auto 0; width: 60%; display: block; text-align: center; color: var(--brown);">立替金の入力</button>` : ''}
         ${reimbursementFormHtml()}
       </div>
       ${myAssignments.length > 1 ? `<button class="linklike" onclick="renderChoiceInto(document.getElementById('daySection'), myAssignments)">別の場所を記録する</button>` : ''}
