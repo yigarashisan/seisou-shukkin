@@ -68,6 +68,19 @@
     cursor: pointer;
     text-align: left;
   }
+  .smallBtn {
+    flex: 1;
+    background: var(--field);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--brown);
+    cursor: pointer;
+    font-family: inherit;
+    text-align: center;
+  }
   .linklike {
     display: block;
     text-align: center;
@@ -488,8 +501,12 @@ async function renderConfirmInto(container) {
         <div class="doneIcon">✅</div>
         <div class="doneMsg">${dateLbl}の記録は入力済みです</div>
         <div class="doneSub">${selectedAssignment.location_name} / ${recordDetailLabel(existing, selectedAssignment)}</div>
-        ${reimbursementSectionHtml()}
-        ${isPeriodLocked() ? '' : `<button class="locChoice" style="margin-top:10px; text-align:center;" onclick="deleteRecord('${existing.id}')">この記録を取り消す</button>`}
+        ${reimbursementStatusHtml()}
+        <div style="display:flex; gap:8px; margin-top:10px;">
+          ${(!reimbursementForDate(selectedDate) && !isPeriodLocked()) ? `<button class="smallBtn" id="toggleReimb" onclick="toggleReimbForm()">立替金</button>` : ''}
+          ${isPeriodLocked() ? '' : `<button class="smallBtn" onclick="deleteRecord('${existing.id}')">記録の取消</button>`}
+        </div>
+        ${reimbursementFormHtml()}
       </div>
       ${myAssignments.length > 1 ? `<button class="linklike" onclick="renderChoiceInto(document.getElementById('daySection'), myAssignments)">別の場所を記録する</button>` : ''}
     `;
@@ -676,21 +693,22 @@ async function deleteReimbursement(id) {
   renderMain();
 }
 
-// 「出勤しました」ボタンの近くに表示する、買い物があった場合だけ開く入力欄。
+// 記録済み画面で小さく出す「立替金」「記録の取消」ボタンまわり。
 // 1日1件までを想定し、既に登録済みならその内容と取消リンクを表示する
-function reimbursementSectionHtml() {
+function reimbursementStatusHtml() {
   const existing = reimbursementForDate(selectedDate);
-  if (existing) {
-    return `
-      <div class="reimbDone">
-        立替金登録済み: ${Number(existing.amount).toLocaleString()}円 ・ ${existing.content}
-        ${isPeriodLocked() ? '' : `<button class="linklike" onclick="deleteReimbursement('${existing.id}')">取消</button>`}
-      </div>
-    `;
-  }
-  if (isPeriodLocked()) return '';
+  if (!existing) return '';
   return `
-    <button class="locChoice" id="toggleReimb" onclick="toggleReimbForm()" style="margin-top:10px; text-align:center;">買い物があった場合はこちら</button>
+    <div class="reimbDone">
+      立替金登録済み: ${Number(existing.amount).toLocaleString()}円 ・ ${existing.content}
+      ${isPeriodLocked() ? '' : `<button class="linklike" onclick="deleteReimbursement('${existing.id}')">取消</button>`}
+    </div>
+  `;
+}
+
+function reimbursementFormHtml() {
+  if (reimbursementForDate(selectedDate) || isPeriodLocked()) return '';
+  return `
     <div id="reimbForm" style="display:none;" class="correctForm">
       <label>金額(円)</label>
       <input id="reimbAmount" type="number" step="1" min="0" placeholder="例: 500" />
