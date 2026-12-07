@@ -4,6 +4,38 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>清掃出勤管理</title>
+<link rel="manifest" id="manifestLink" href="manifest.json" />
+<link rel="icon" href="favicon-32.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta name="theme-color" content="#7c5d48" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="出勤管理" />
+<script>
+  // ホーム画面に追加したとき、自分専用のリンク(?e=...付き)がそのまま
+  // start_urlになるよう、manifestを個人ごとに差し替える(Androidの
+  // 「ホーム画面に追加」はmanifestのstart_urlを使うため)
+  (function () {
+    try {
+      const manifest = {
+        name: '清掃出勤管理',
+        short_name: '出勤管理',
+        start_url: location.pathname + location.search,
+        scope: location.pathname.replace(/[^/]*$/, ''),
+        display: 'standalone',
+        background_color: '#F5F0E5',
+        theme_color: '#7c5d48',
+        icons: [
+          { src: new URL('icon-192.png', location.href).href, sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: new URL('icon-512.png', location.href).href, sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: new URL('icon-512-maskable.png', location.href).href, sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+      document.getElementById('manifestLink').setAttribute('href', URL.createObjectURL(blob));
+    } catch (e) { /* 失敗しても普通にページは開けるので無視する */ }
+  })();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
   :root {

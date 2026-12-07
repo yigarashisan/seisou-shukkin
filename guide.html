@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>清掃出勤管理 - 使い方</title>
+<link rel="icon" href="favicon-32.png" />
+<style>
+  :root {
+    --bg: #F5F0E5;
+    --surface: #FFFFFF;
+    --border: #E8DDC8;
+    --field: #F8F3E8;
+    --ink: #3A342E;
+    --muted: #6B7A8D;
+    --brown: #7c5d48;
+    --pink: #F0A8C4;
+    --coral: #F7877C;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", sans-serif;
+  }
+  .sheet {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 28px 32px 40px;
+  }
+  h1 { font-size: 22px; text-align: center; margin: 0 0 4px; }
+  .sub { text-align: center; color: var(--muted); font-size: 13px; margin: 0 0 24px; }
+  .step {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+  }
+  .stepHead { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .stepNum {
+    flex: 0 0 auto;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--brown);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 700;
+  }
+  .stepTitle { font-size: 16px; font-weight: 700; }
+  .step p { margin: 0 0 8px; font-size: 13.5px; line-height: 1.7; }
+  .step p:last-child { margin-bottom: 0; }
+  .btnSample {
+    display: inline-block;
+    font-size: 12.5px; font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 8px;
+    margin: 2px 2px 2px 0;
+    color: #fff;
+  }
+  .btnSample.main { background: var(--pink); }
+  .btnSample.sub { background: var(--field); color: var(--brown); border: 1px solid var(--border); }
+  .btnSample.submit { background: var(--brown); }
+  .btnSample.x { background: var(--coral); border-radius: 50%; width: 22px; height: 22px; text-align: center; padding: 0; line-height: 22px; }
+  .footer {
+    text-align: center; font-size: 12px; color: var(--muted);
+    margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border);
+  }
+  @page { size: A4; margin: 12mm; }
+  @media print {
+    body { background: #fff; }
+    .sheet { max-width: none; padding: 0; }
+    .step { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>清掃出勤管理 — 使い方</h1>
+  <p class="sub">QRコードを読み取って開いた画面の使い方をご案内します</p>
+
+  <div class="step">
+    <div class="stepHead"><div class="stepTitle" style="margin-left:0;">はじめに(ホーム画面に追加)</div></div>
+    <p>QRコードを読み取って開いた画面は、スマートフォンのホーム画面に追加しておくと、次からアイコンをタップするだけで開けて便利です。</p>
+    <p>iPhoneの場合: 画面下の共有ボタンから「ホーム画面に追加」を選んでください。</p>
+    <p>Androidの場合: ブラウザのメニュー(縦の3点)から「ホーム画面に追加」または「アプリをインストール」を選んでください。</p>
+  </div>
+
+  <div class="step">
+    <div class="stepHead"><div class="stepNum">1</div><div class="stepTitle">出勤の記録</div></div>
+    <p>清掃に行った日は、カレンダーでその日を選び、次の3つのボタンから選んでください。</p>
+    <p>
+      <span class="btnSample main">時間通り出勤</span> … いつもの時間通りに出勤したとき(基本はこちら)
+    </p>
+    <p>
+      <span class="btnSample sub">時間を変更して出勤</span> … いつもと時間が違ったとき(開始・終了時刻と理由を入力)
+    </p>
+    <p>
+      <span class="btnSample sub">別の場所に出勤</span> … いつもと違う清掃場所に出勤したとき(代打など)
+    </p>
+  </div>
+
+  <div class="step">
+    <div class="stepHead"><div class="stepNum">2</div><div class="stepTitle">立替金の入力</div></div>
+    <p>出勤を記録した後の画面に、<span class="btnSample sub">立替金の入力</span> ボタンがあります。</p>
+    <p>清掃用品などをご自身で購入された場合は、このボタンから金額と内容を入力してください(1日1件)。</p>
+  </div>
+
+  <div class="step">
+    <div class="stepHead"><div class="stepNum">3</div><div class="stepTitle">出勤簿提出(月末の確定)</div></div>
+    <p>締め日(20日)までに、その期間の内容に間違いがなければ、画面下の <span class="btnSample submit">出勤簿提出</span> ボタンを押してください。</p>
+    <p>提出した後は、内容を変更できなくなります。お知らせしたいことがあれば、提出前にメモ欄へご記入ください。</p>
+    <p>提出した後に間違いに気づいた場合は、事務所までご連絡ください。</p>
+  </div>
+
+  <div class="step">
+    <div class="stepHead"><div class="stepNum">4</div><div class="stepTitle">記録を間違えたときの直し方</div></div>
+    <p>出勤を記録した画面の右上にある <span class="btnSample x">✕</span> ボタンを押すと、その日の記録を取り消せます。</p>
+    <p>取り消した後、もう一度正しい内容で記録し直してください。</p>
+  </div>
+
+  <div class="footer">
+    わからないことがあれば、いつでも事務所までお問い合わせください。
+  </div>
+</div>
+</body>
+</html>
