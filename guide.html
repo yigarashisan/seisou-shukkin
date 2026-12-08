@@ -67,14 +67,23 @@
     text-align: center; font-size: 12px; color: var(--muted);
     margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border);
   }
+  .homeCheck { text-align: center; margin: 14px 0 16px; break-inside: avoid; }
+  .homeCheck img {
+    max-width: 320px;
+    width: 100%;
+    display: inline-block;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .homeCheck .cap { font-size: 12px; line-height: 1.5; margin-top: 6px; }
   .homeGrid {
-    display: grid;
-    grid-template-columns: repeat(3, 150px);
+    display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 16px 12px;
-    margin: 14px 0 4px;
+    margin: 4px 0 4px;
   }
-  .homeCard { break-inside: avoid; }
+  .homeCard { width: 150px; break-inside: avoid; }
   .homeImgWrap { position: relative; }
   .homeImgWrap img {
     width: 100%;
@@ -95,7 +104,7 @@
   }
   .homeCard .cap { font-size: 11.5px; line-height: 1.5; margin-top: 6px; text-align: center; }
   @media (max-width: 480px) {
-    .homeGrid { grid-template-columns: repeat(2, 140px); }
+    .homeCard { width: 140px; }
   }
   @page { size: A4; margin: 12mm; }
   @media print {
@@ -113,12 +122,13 @@
 
   <div class="step">
     <div class="stepHead"><div class="stepTitle" style="margin-left:0;">はじめに(ホーム画面に追加)</div></div>
-    <p>QRコードを読み取って開いた画面は、スマートフォンのホーム画面に追加しておくと、次からアイコンをタップするだけで開けて便利です。下の手順(iPhoneの場合)で追加してください。</p>
+    <p>QRコードを読み取ったら、まず名前と清掃場所が合っているか確認してください。</p>
+    <div class="homeCheck">
+      <img src="home-step0.png" alt="名前と清掃場所の確認画面">
+      <div class="cap">名前と清掃場所が合っているか確認します。</div>
+    </div>
+    <p>次に、下の手順でホーム画面にアイコンを追加してください(iPhoneの場合)。</p>
     <div class="homeGrid">
-      <div class="homeCard">
-        <div class="homeImgWrap"><span class="homeNum">0</span><img src="home-step0.png" alt="名前と清掃場所の確認画面"></div>
-        <div class="cap">名前と清掃場所が合っているか確認します。</div>
-      </div>
       <div class="homeCard">
         <div class="homeImgWrap"><span class="homeNum">1</span><img src="home-step1.png" alt="画面いちばん下の三本線メニュー"></div>
         <div class="cap">画面を一番下までスクロールし、三本線のメニューをタップ。</div>
