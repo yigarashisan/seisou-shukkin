@@ -176,7 +176,7 @@
     padding: 6px 10px; font-size: 12px; color: var(--brown); cursor: pointer; font-family: inherit;
   }
   .calNavBtn:disabled { color: var(--border); cursor: default; }
-  .calGrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+  .calGrid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
   .calHead { margin-bottom: 5px; }
   .calHeadCell { text-align: center; font-size: 13px; font-weight: 600; color: var(--muted); }
   .calHeadCell.calSun { color: var(--dusty-red); }
