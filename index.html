@@ -298,6 +298,12 @@ function wareki(d) {
   return `令和${reiwaYear(d.getFullYear())}年${d.getMonth() + 1}月${d.getDate()}日`;
 }
 
+// カレンダーの見出しは前後のボタンに挟まれて幅が狭いため、漢字の多い和暦
+// ではなく半角文字中心のyyyy/mm/dd形式にして収まりやすくする
+function compactDate(d) {
+  return `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`;
+}
+
 function formatPeriodLabel() {
   return `${wareki(periodStart)} 〜 ${wareki(periodEnd)}`;
 }
@@ -399,7 +405,7 @@ function renderCalendarHtml() {
     <div class="calWrap">
       <div class="calNav">
         <button class="calNavBtn" onclick="changePeriod(-1)">‹ 前の期間</button>
-        <div class="calTitle">${wareki(periodStart)} 〜 ${wareki(periodEnd)}</div>
+        <div class="calTitle">${compactDate(periodStart)} 〜 ${compactDate(periodEnd)}</div>
         <button class="calNavBtn" onclick="changePeriod(1)" ${isCurrentPeriod() ? 'disabled' : ''}>次の期間 ›</button>
       </div>
       <div class="calGrid calHead">${WEEKDAY_LABELS.map((w, i) => `<div class="calHeadCell ${i === 0 ? 'calSun' : i === 6 ? 'calSat' : ''}">${w}</div>`).join('')}</div>
