@@ -125,26 +125,11 @@
   @media print {
     body { background: #fff; }
     .sheet { max-width: none; padding: 0 14px; }
-    h1 { font-size: 18px; margin-bottom: 2px; }
-    .sub { font-size: 10.5px; margin-bottom: 10px; }
-    .step { break-inside: avoid; padding: 7px 10px; margin-bottom: 5px; }
-    .stepHead { margin-bottom: 4px; }
-    .stepNum { width: 20px; height: 20px; font-size: 11px; }
-    .stepTitle { font-size: 12.5px; }
-    .step p { font-size: 10.5px; line-height: 1.35; margin-bottom: 3px; }
-    .btnSample { font-size: 10px; padding: 3px 7px; }
-    .btnSample.x { width: 18px; height: 18px; line-height: 18px; }
-    .homeCheck { margin: 5px 0 6px; }
-    .homeCheck img { max-width: 125px; }
-    .homeGrid { break-inside: avoid; gap: 6px 8px; margin: 2px 0; }
-    .homeCard { width: 85px; }
-    .homeCard .cap { font-size: 8.5px; line-height: 1.25; margin-top: 3px; }
-    .homeNum { width: 16px; height: 16px; font-size: 9px; top: -6px; left: -6px; }
-    .homeDone { gap: 8px; margin: 6px 0 0; }
-    .homeDone .homeImgWrap { width: 78px; }
-    .doneBadge { font-size: 10.5px; margin-bottom: 2px; }
-    .homeDoneText p { font-size: 10px; }
-    .footer { font-size: 9.5px; margin-top: 6px; padding-top: 5px; }
+    .step { break-inside: avoid; }
+    .iconPage { break-after: page; page-break-after: always; }
+    .homeCheck img { max-width: 260px; }
+    .homeCard { width: 130px; }
+    .homeDone .homeImgWrap { width: 110px; }
   }
 </style>
 </head>
@@ -153,7 +138,7 @@
   <h1>清掃出勤管理 — 使い方</h1>
   <p class="sub">QRコードを読み取って開いた画面の使い方をご案内します</p>
 
-  <div class="step">
+  <div class="step iconPage">
     <div class="stepHead"><div class="stepTitle" style="margin-left:0;">はじめに(ホーム画面に追加)</div></div>
     <p>QRコードを読み取ったら、まず名前と清掃場所が合っているか確認してください。</p>
     <div class="homeCheck">
