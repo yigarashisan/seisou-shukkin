@@ -67,11 +67,42 @@
     text-align: center; font-size: 12px; color: var(--muted);
     margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border);
   }
+  .homeGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 150px);
+    justify-content: center;
+    gap: 16px 12px;
+    margin: 14px 0 4px;
+  }
+  .homeCard { break-inside: avoid; }
+  .homeImgWrap { position: relative; }
+  .homeImgWrap img {
+    width: 100%;
+    display: block;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .homeNum {
+    position: absolute;
+    top: -8px; left: -8px;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--brown);
+    color: #fff;
+    font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,.25);
+  }
+  .homeCard .cap { font-size: 11.5px; line-height: 1.5; margin-top: 6px; text-align: center; }
+  @media (max-width: 480px) {
+    .homeGrid { grid-template-columns: repeat(2, 140px); }
+  }
   @page { size: A4; margin: 12mm; }
   @media print {
     body { background: #fff; }
     .sheet { max-width: none; padding: 0; }
     .step { break-inside: avoid; }
+    .homeGrid { break-inside: avoid; }
   }
 </style>
 </head>
@@ -82,8 +113,33 @@
 
   <div class="step">
     <div class="stepHead"><div class="stepTitle" style="margin-left:0;">はじめに(ホーム画面に追加)</div></div>
-    <p>QRコードを読み取って開いた画面は、スマートフォンのホーム画面に追加しておくと、次からアイコンをタップするだけで開けて便利です。</p>
-    <p>iPhoneの場合: 画面下の共有ボタンから「ホーム画面に追加」を選んでください。</p>
+    <p>QRコードを読み取って開いた画面は、スマートフォンのホーム画面に追加しておくと、次からアイコンをタップするだけで開けて便利です。下の手順(iPhoneの場合)で追加してください。</p>
+    <div class="homeGrid">
+      <div class="homeCard">
+        <div class="homeImgWrap"><span class="homeNum">0</span><img src="home-step0.png" alt="名前と清掃場所の確認画面"></div>
+        <div class="cap">名前と清掃場所が合っているか確認します。</div>
+      </div>
+      <div class="homeCard">
+        <div class="homeImgWrap"><span class="homeNum">1</span><img src="home-step1.png" alt="画面いちばん下の三本線メニュー"></div>
+        <div class="cap">画面を一番下までスクロールし、三本線のメニューをタップ。</div>
+      </div>
+      <div class="homeCard">
+        <div class="homeImgWrap"><span class="homeNum">2</span><img src="home-step2.png" alt="メニューの共有をタップ"></div>
+        <div class="cap">メニューが出たら「共有」をタップ。</div>
+      </div>
+      <div class="homeCard">
+        <div class="homeImgWrap"><span class="homeNum">3</span><img src="home-step3.png" alt="共有シートでホーム画面に追加をタップ"></div>
+        <div class="cap">下にスクロールして「ホーム画面に追加」をタップ。</div>
+      </div>
+      <div class="homeCard">
+        <div class="homeImgWrap"><span class="homeNum">4</span><img src="home-step4.png" alt="追加ボタンをタップ"></div>
+        <div class="cap">確認画面が出たら右上の「追加」をタップ。</div>
+      </div>
+      <div class="homeCard">
+        <div class="homeImgWrap"><span class="homeNum">5</span><img src="home-step5.png" alt="ホーム画面に追加されたアイコン"></div>
+        <div class="cap">ホーム画面にアイコンが追加されました。次回からはこれをタップしてください。</div>
+      </div>
+    </div>
     <p>Androidの場合: ブラウザのメニュー(縦の3点)から「ホーム画面に追加」または「アプリをインストール」を選んでください。</p>
   </div>
 
