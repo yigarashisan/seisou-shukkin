@@ -91,6 +91,13 @@
   .bigbtn:active { opacity: 0.85; }
   .bigbtn.submitBtn { background: var(--brown); }
   .periodCard { border: 2px solid var(--brown); }
+  .reviewRow {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 14px;
+  }
+  .reviewRow:last-of-type { border-bottom: none; }
+  .reviewRow span { color: var(--muted); }
+  .reviewRow strong { font-size: 15px; }
   .locChoice {
     display: block;
     width: 100%;
@@ -240,6 +247,9 @@ let holidaySet = new Set();
 const holidayCache = new Map();
 let reimbursements = [];
 let periodConfirmation = null;
+let periodRecords = [];
+let periodDraft = null; // 出勤簿提出フォームの入力内容({note, reimbAmount, reimbContent})。確認画面に戻れるよう保持
+let periodReviewMode = false; // 出勤簿提出の内容確認画面を表示中かどうか
 
 const WEEKDAY_LABELS = ['日', '月', '火', '水', '木', '金', '土'];
 
@@ -390,11 +400,16 @@ async function loadHolidaySet() {
 async function loadPeriodDates() {
   const { data } = await sb
     .from('attendance_records')
-    .select('date')
+    .select('date, hours')
     .eq('employee_id', employee.id)
     .gte('date', dateStr(periodStart))
     .lte('date', dateStr(periodEnd));
-  periodDates = new Set((data || []).map((r) => r.date));
+  periodRecords = data || [];
+  periodDates = new Set(periodRecords.map((r) => r.date));
+}
+
+function periodTotalHours() {
+  return periodRecords.reduce((sum, r) => sum + Number(r.hours || 0), 0);
 }
 
 function renderCalendarHtml() {
@@ -692,15 +707,46 @@ function blockIfLocked() {
   return true;
 }
 
-async function confirmPeriod() {
+// 出勤簿提出ボタンを押した直後は、まだ確定しない。入力内容を保持したまま
+// 内容確認画面(periodReviewMode)に切り替え、そこで改めて確定操作をしてもらう
+function confirmPeriod() {
   const note = document.getElementById('periodNote').value.trim();
+  const amountRaw = document.getElementById('periodReimbAmount').value.trim();
+  const content = document.getElementById('periodReimbContent').value.trim();
+  const amount = amountRaw ? parseInt(amountRaw, 10) : null;
+  if ((amount && !content) || (!amount && content)) {
+    alert('立替金は、金額・内容の両方を入力してください(どちらも空のままなら未入力で構いません)');
+    return;
+  }
+  periodDraft = { note, reimbAmount: amount, reimbContent: content };
+  periodReviewMode = true;
+  renderMain();
+}
+
+function cancelPeriodReview() {
+  periodReviewMode = false;
+  renderMain();
+}
+
+async function finalizeConfirmPeriod() {
+  if (periodDraft.reimbAmount && periodDraft.reimbContent) {
+    const { error: reimbError } = await sb.from('reimbursements').insert({
+      employee_id: employee.id,
+      date: dateStr(periodEnd),
+      amount: periodDraft.reimbAmount,
+      content: periodDraft.reimbContent,
+    });
+    if (reimbError) { alert('立替金を登録できませんでした: ' + reimbError.message); return; }
+  }
   const { error } = await sb.from('period_confirmations').insert({
     employee_id: employee.id,
     period_end: dateStr(periodEnd),
-    note: note || null,
+    note: periodDraft.note || null,
   });
   if (error) { alert('確定できませんでした: ' + error.message); return; }
-  await loadPeriodConfirmation();
+  periodDraft = null;
+  periodReviewMode = false;
+  await Promise.all([loadReimbursements(), loadPeriodConfirmation()]);
   renderMain();
 }
 
@@ -715,12 +761,37 @@ function renderPeriodConfirmHtml() {
       </div>
     `;
   }
+
+  if (periodReviewMode && periodDraft) {
+    const days = periodDates.size;
+    const hours = Math.round(periodTotalHours() * 10) / 10;
+    const reimbTotal = reimbursements.reduce((sum, r) => sum + Number(r.amount), 0) + (periodDraft.reimbAmount || 0);
+    return `
+      <div class="sectionTitle">出勤簿提出 — 内容の確認</div>
+      <div class="card periodCard">
+        <p class="locHours" style="text-align:left; margin: 0 0 4px;">${formatPeriodLabel()}の内容です。</p>
+        <div class="reviewRow"><span>出勤日数</span><strong>${days}日</strong></div>
+        <div class="reviewRow"><span>合計時間</span><strong>${hours}時間</strong></div>
+        <div class="reviewRow"><span>立替金</span><strong>${reimbTotal > 0 ? reimbTotal.toLocaleString() + '円' : 'なし'}</strong></div>
+        ${periodDraft.note ? `<div class="reviewRow"><span>メモ</span><strong>${periodDraft.note}</strong></div>` : ''}
+        <p style="text-align:center; font-weight:700; margin: 16px 0 10px;">この内容で間違いないですか?</p>
+        <button class="bigbtn submitBtn" onclick="finalizeConfirmPeriod()">はい、提出する</button>
+        <button class="linklike" style="margin-top:8px;" onclick="cancelPeriodReview()">戻って内容を直す</button>
+      </div>
+    `;
+  }
+
   return `
     <div class="card periodCard">
       <button class="bigbtn submitBtn" onclick="confirmPeriod()">出勤簿提出</button>
       <p class="locHours" style="text-align:left; margin: 14px 0 10px;">${formatPeriodLabel()}の内容に間違いがなければ、20日までに提出してください。提出後は内容を変更できなくなります。お知らせしたいことがあれば、メモ欄にご記入ください。</p>
       <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">メモ(任意)</label>
-      <textarea id="periodNote" rows="2" placeholder="例)〇月〇日と〇月〇日をAさんと交代" style="width:100%;border:1px solid var(--border);border-radius:8px;padding:10px;font-size:14px;margin-bottom:0;background:var(--field);font-family:inherit;"></textarea>
+      <textarea id="periodNote" rows="2" placeholder="例)〇月〇日と〇月〇日をAさんと交代" style="width:100%;border:1px solid var(--border);border-radius:8px;padding:10px;font-size:14px;margin-bottom:12px;background:var(--field);font-family:inherit;">${periodDraft?.note ?? ''}</textarea>
+      <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">立替金(あれば。清掃用品などを購入した場合)</label>
+      <div style="display:flex; gap:8px;">
+        <input id="periodReimbAmount" type="number" step="1" min="0" placeholder="金額(円)" value="${periodDraft?.reimbAmount ?? ''}" style="flex:0 0 40%;border:1px solid var(--border);border-radius:8px;padding:10px;font-size:14px;background:var(--field);" />
+        <input id="periodReimbContent" type="text" placeholder="内容(例: 洗剤)" value="${periodDraft?.reimbContent ?? ''}" style="flex:1;border:1px solid var(--border);border-radius:8px;padding:10px;font-size:14px;background:var(--field);" />
+      </div>
     </div>
   `;
 }
