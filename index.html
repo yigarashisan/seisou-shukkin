@@ -160,7 +160,7 @@
   .doneIcon { font-size: 48px; text-align: center; margin-bottom: 8px; }
   .doneMsg { text-align: center; font-size: 16px; font-weight: 700; margin-bottom: 4px; }
   .doneSub { text-align: center; font-size: 13px; color: var(--muted); }
-  .sectionTitle { font-size: 12px; color: var(--muted); font-weight: 600; margin: 24px 0 8px; }
+  .sectionTitle { font-size: 13px; color: var(--brown); font-weight: 600; margin: 24px 0 8px; }
   .historyDetails { margin: 24px 0 8px; }
   .historyDetails summary { cursor: pointer; color: var(--brown); font-size: 13px; font-weight: 600; }
   .histRow {
@@ -785,6 +785,7 @@ function renderPeriodConfirmHtml() {
   }
 
   return `
+    <div class="sectionTitle">出勤簿提出</div>
     <div class="card periodCard">
       <p class="locHours" style="margin: 0 0 8px;">${formatPeriodLabel()}</p>
       <button class="bigbtn submitBtn" onclick="confirmPeriod()">出勤簿提出</button>
