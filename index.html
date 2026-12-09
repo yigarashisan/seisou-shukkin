@@ -14,9 +14,19 @@
 <script>
   // ホーム画面に追加したとき、自分専用のリンク(?e=...付き)がそのまま
   // start_urlになるよう、manifestを個人ごとに差し替える(Androidの
-  // 「ホーム画面に追加」はmanifestのstart_urlを使うため)
+  // 「ホーム画面に追加」はmanifestのstart_urlを使うため)。
+  // 一方iPhoneのSafariは、manifestがあるとその(差し替え前の)start_url
+  // を優先してしまい、Blob URLのmanifestを正しく読めず個人リンクなしで
+  // 開かれてしまう不具合が確認された。iPhoneではmanifest自体を外し、
+  // 従来通りアドレスバーのURLをそのまま使う挙動に戻す
+  // (ホーム画面アイコン・フルスクリーン表示はapple-mobile-web-app-*の
+  // メタタグで別途対応済みなので、manifestを外しても影響しない)。
   (function () {
     try {
+      if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
+        document.getElementById('manifestLink').remove();
+        return;
+      }
       const manifest = {
         name: '清掃出勤管理',
         short_name: '出勤管理',
