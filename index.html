@@ -155,8 +155,6 @@
     background: var(--field);
     font-family: inherit;
   }
-  .reimbTotal { text-align: right; font-size: 13px; color: var(--muted); margin: 10px 0 2px; }
-  .reimbTotal strong { color: var(--ink); }
   .reimbDone { text-align: center; font-size: 12px; color: var(--muted); margin-top: 12px; }
   .reimbDone button { border: none; background: none; color: var(--brown); font-size: 12px; text-decoration: underline; cursor: pointer; margin-left: 6px; }
   .doneIcon { font-size: 48px; text-align: center; margin-bottom: 8px; }
@@ -831,7 +829,6 @@ function reimbursementFormHtml() {
 
 function renderReimbursementHtml() {
   if (reimbursements.length === 0) return '';
-  const total = reimbursements.reduce((sum, r) => sum + Number(r.amount), 0);
   const rows = reimbursements.map((r) => `
     <div class="histRow">
       <div>
@@ -847,7 +844,6 @@ function renderReimbursementHtml() {
     <details class="historyDetails" open>
       <summary>立替金(清掃用品などの購入分)</summary>
       <div class="card" style="margin-top:8px;">
-        <div class="reimbTotal">今期間の合計: <strong>${total.toLocaleString()}円</strong></div>
         ${rows}
       </div>
     </details>
