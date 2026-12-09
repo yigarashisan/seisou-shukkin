@@ -209,7 +209,18 @@
 <script src="supabase-config.js"></script>
 <script>
 const params = new URLSearchParams(window.location.search);
-const slug = params.get('e');
+// Androidの「ホーム画面に追加」は、manifestのstart_urlがmanifest差し替え(上記)通りに
+// 反映されないことがある(WebAPK化の際にblob URLのmanifestが使われず、?e=なしの
+// 元のmanifest.jsonのstart_urlが使われてしまう端末がある)。その保険として、?e=付きで
+// 開いたときにslugを端末に記憶しておき、?e=なしで開かれた場合はそれを使う。
+let slug = params.get('e');
+try {
+  if (slug) {
+    localStorage.setItem('employeeSlug', slug);
+  } else {
+    slug = localStorage.getItem('employeeSlug');
+  }
+} catch (e) { /* localStorageが使えない環境では無視する */ }
 const app = document.getElementById('app');
 
 let employee = null;
