@@ -773,7 +773,7 @@ function renderPeriodConfirmHtml() {
     return `
       <div class="sectionTitle">出勤簿提出 — 内容の確認</div>
       <div class="card periodCard">
-        <p class="locHours" style="text-align:left; margin: 0 0 4px;">${formatPeriodLabel()}の内容です。</p>
+        <p style="text-align:center; color:var(--ink); font-size:17px; font-weight:700; margin: 0 0 10px;">${formatPeriodLabel()}</p>
         ${workRows}
         <div class="reviewRow"><span>立替金</span><strong>${reimbTotal > 0 ? reimbTotal.toLocaleString() + '円' : 'なし'}</strong></div>
         ${periodDraft.note ? `<div class="reviewRow"><span>メモ</span><strong>${periodDraft.note}</strong></div>` : ''}
