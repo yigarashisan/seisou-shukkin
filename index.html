@@ -441,7 +441,8 @@ function renderCalendarHtml() {
     if (isHoliday || dow === 0) numCls.push('calNumSun');
     else if (dow === 6) numCls.push('calNumSat');
     if (isFuture) return `<div class="${cls.join(' ')}"><span class="${numCls.join(' ')}">${d.getDate()}</span></div>`;
-    const check = periodDates.has(ds) ? '<span class="calCheck">✓</span>' : '';
+    const count = periodRecords.filter((r) => r.date === ds).length;
+    const check = count > 0 ? `<span class="calCheck">${'✓'.repeat(count)}</span>` : '';
     return `<button type="button" class="${cls.join(' ')}" onclick="selectDate('${ds}')"><span class="${numCls.join(' ')}">${d.getDate()}</span>${check}</button>`;
   }).join('');
   return `
