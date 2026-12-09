@@ -168,8 +168,10 @@
     padding: 10px 0; border-bottom: 1px solid #F3EFE4; font-size: 14px;
   }
   .histRow:last-child { border-bottom: none; }
+  .histInfo { flex: 1 1 auto; min-width: 0; margin-right: 8px; }
   .histDate { color: var(--ink); font-weight: 600; }
   .histDetail { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .histActions { flex: 0 0 auto; white-space: nowrap; }
   .histActions button {
     border: none; background: none; font-size: 15px; color: var(--brown); cursor: pointer; margin-left: 8px;
   }
@@ -284,6 +286,19 @@ function recordDetailLabel(r, asg) {
     return `${r.actual_start_time}〜${r.actual_end_time}${breakInfo}(通常と違う: ${r.reason ?? ''})`;
   }
   return `${r.hours}時間(通常と違う: ${r.reason ?? ''})`;
+}
+
+// 最近の記録一覧用: 通常と違う場合、理由を別の行に分けて表示できるよう分離して返す
+// (理由の文章が長いと、同じ行だと「取消」ボタンが押しつぶされ縦書きになってしまうため)
+function historyDetailParts(r, asg) {
+  if (r.is_standard) {
+    return { timeLabel: asg ? timeRangeLabel(asg) : `${r.hours}時間`, reason: '' };
+  }
+  const breakInfo = r.actual_break_minutes ? `、休憩${r.actual_break_minutes}分` : '';
+  const timeLabel = (r.actual_start_time && r.actual_end_time)
+    ? `${r.actual_start_time}〜${r.actual_end_time}${breakInfo}(通常と違う)`
+    : `${r.hours}時間(通常と違う)`;
+  return { timeLabel, reason: r.reason ?? '' };
 }
 
 function dateStr(d) {
@@ -883,12 +898,13 @@ function renderHistoryHtml() {
           const recordDow = new Date(r.date + 'T00:00:00').getDay();
           const asg = myAssignments.find((a) => a.location_id === r.location_id && a.day_of_week === recordDow)
             ?? myAssignments.find((a) => a.location_id === r.location_id);
-          const detail = recordDetailLabel(r, asg);
+          const { timeLabel, reason } = historyDetailParts(r, asg);
           return `
           <div class="histRow">
-            <div>
+            <div class="histInfo">
               <div class="histDate">${r.date}</div>
-              <div class="histDetail">${r.locations?.name ?? ''} / ${detail}</div>
+              <div class="histDetail">${r.locations?.name ?? ''} / ${timeLabel}</div>
+              ${reason ? `<div class="histDetail">理由: ${reason}</div>` : ''}
             </div>
             <div class="histActions">
               <button onclick="deleteRecord('${r.id}')">取消</button>
