@@ -441,7 +441,7 @@ function selectDate(ds) {
 }
 
 async function init() {
-  if (!slug) { renderError('リンクが正しくないようです。管理者に確認してください。'); return; }
+  if (!slug) { renderError('リンクが正しくないようです。管理者に確認してください。', location.href); return; }
 
   const { data: emp } = await sb.from('employees').select('*').eq('slug', slug).maybeSingle();
   if (!emp) { renderError('あなたの情報が見つかりませんでした。管理者に確認してください。'); return; }
@@ -486,8 +486,9 @@ async function loadRecent() {
   recent = data || [];
 }
 
-function renderError(msg) {
-  app.innerHTML = `<p class="errorBox">${msg}</p>`;
+function renderError(msg, debug) {
+  app.innerHTML = `<p class="errorBox">${msg}</p>` +
+    (debug ? `<p style="text-align:center; font-size:10px; color:var(--muted); word-break:break-all; padding:0 12px;">${debug}</p>` : '');
 }
 
 // 場所・時間が同じ担当は、曜日だけ違っても一覧では1項目にまとめる
