@@ -65,8 +65,8 @@
     -webkit-text-size-adjust: 100%;
   }
   .wrap { max-width: 420px; margin: 0 auto; }
-  h1 { font-size: 18px; text-align: center; margin: 0 0 4px; color: var(--muted); }
-  .hello { font-size: 22px; font-weight: 700; text-align: center; margin: 0 0 24px; }
+  h1 { font-size: 20px; text-align: center; margin: 0 0 4px; color: var(--muted); }
+  .hello { font-size: 24px; font-weight: 700; text-align: center; margin: 0 0 24px; }
   .card {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -74,8 +74,8 @@
     padding: 20px;
     margin-bottom: 16px;
   }
-  .locName { font-size: 20px; font-weight: 700; text-align: center; margin-bottom: 4px; }
-  .locHours { text-align: center; color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+  .locName { font-size: 22px; font-weight: 700; text-align: center; margin-bottom: 4px; }
+  .locHours { text-align: center; color: var(--muted); font-size: 16px; margin-bottom: 18px; }
   .bigbtn {
     display: block;
     width: 100%;
@@ -84,7 +84,7 @@
     border: none;
     border-radius: 14px;
     padding: 20px;
-    font-size: 19px;
+    font-size: 21px;
     font-weight: 700;
     cursor: pointer;
   }
@@ -93,11 +93,11 @@
   .periodCard { border: 2px solid var(--brown); }
   .reviewRow {
     display: flex; justify-content: space-between; align-items: baseline;
-    padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 14px;
+    padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 16px;
   }
   .reviewRow:last-of-type { border-bottom: none; }
   .reviewRow span { color: var(--muted); }
-  .reviewRow strong { font-size: 15px; }
+  .reviewRow strong { font-size: 17px; }
   .locChoice {
     display: block;
     width: 100%;
@@ -105,7 +105,7 @@
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 16px;
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 600;
     color: var(--brown);
     margin-bottom: 10px;
@@ -136,7 +136,7 @@
     display: block;
     text-align: center;
     color: var(--brown);
-    font-size: 13px;
+    font-size: 14px;
     margin-top: 14px;
     background: none;
     border: none;
@@ -144,34 +144,34 @@
     cursor: pointer;
   }
   .correctForm { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
-  .correctForm label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 4px; }
+  .correctForm label { font-size: 13px; color: var(--muted); display: block; margin-bottom: 4px; }
   .correctForm input, .correctForm textarea, .correctForm select {
     width: 100%;
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 10px;
-    font-size: 14px;
+    font-size: 16px;
     margin-bottom: 10px;
     background: var(--field);
     font-family: inherit;
   }
-  .reimbDone { text-align: center; font-size: 12px; color: var(--muted); margin-top: 12px; }
-  .reimbDone button { border: none; background: none; color: var(--brown); font-size: 12px; text-decoration: underline; cursor: pointer; margin-left: 6px; }
+  .reimbDone { text-align: center; font-size: 13px; color: var(--muted); margin-top: 12px; }
+  .reimbDone button { border: none; background: none; color: var(--brown); font-size: 13px; text-decoration: underline; cursor: pointer; margin-left: 6px; }
   .doneIcon { font-size: 48px; text-align: center; margin-bottom: 8px; }
-  .doneMsg { text-align: center; font-size: 16px; font-weight: 700; margin-bottom: 4px; }
-  .doneSub { text-align: center; font-size: 13px; color: var(--muted); }
-  .sectionTitle { font-size: 13px; color: var(--brown); font-weight: 600; margin: 24px 0 8px; }
+  .doneMsg { text-align: center; font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+  .doneSub { text-align: center; font-size: 14px; color: var(--muted); }
+  .sectionTitle { font-size: 14px; color: var(--brown); font-weight: 600; margin: 24px 0 8px; }
   .historyDetails { margin: 24px 0 8px; }
-  .historyDetails summary { cursor: pointer; color: var(--brown); font-size: 13px; font-weight: 600; }
+  .historyDetails summary { cursor: pointer; color: var(--brown); font-size: 14px; font-weight: 600; }
   .histRow {
     display: flex; justify-content: space-between; align-items: center;
-    padding: 10px 0; border-bottom: 1px solid #F3EFE4; font-size: 13px;
+    padding: 10px 0; border-bottom: 1px solid #F3EFE4; font-size: 14px;
   }
   .histRow:last-child { border-bottom: none; }
   .histDate { color: var(--ink); font-weight: 600; }
-  .histDetail { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .histDetail { color: var(--muted); font-size: 13px; margin-top: 2px; }
   .histActions button {
-    border: none; background: none; font-size: 12px; color: var(--brown); cursor: pointer; margin-left: 8px;
+    border: none; background: none; font-size: 13px; color: var(--brown); cursor: pointer; margin-left: 8px;
   }
   .errorBox { text-align: center; color: var(--muted); padding: 40px 20px; }
   .calWrap {
@@ -773,7 +773,7 @@ function renderPeriodConfirmHtml() {
     return `
       <div class="sectionTitle">出勤簿提出 — 内容の確認</div>
       <div class="card periodCard">
-        <p style="text-align:center; color:var(--ink); font-size:17px; font-weight:700; margin: 0 0 10px;">${formatPeriodLabel()}</p>
+        <p style="text-align:center; color:var(--ink); font-size:19px; font-weight:700; margin: 0 0 10px;">${formatPeriodLabel()}</p>
         ${workRows}
         <div class="reviewRow"><span>立替金</span><strong>${reimbTotal > 0 ? reimbTotal.toLocaleString() + '円' : 'なし'}</strong></div>
         ${periodDraft.note ? `<div class="reviewRow"><span>メモ</span><strong>${periodDraft.note}</strong></div>` : ''}
@@ -790,8 +790,8 @@ function renderPeriodConfirmHtml() {
       <p class="locHours" style="margin: 0 0 8px;">${formatPeriodLabel()}</p>
       <button class="bigbtn submitBtn" onclick="confirmPeriod()">出勤簿提出</button>
       <p class="locHours" style="margin: 8px 0 14px;">20日までに提出してください。</p>
-      <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">メモ(任意)</label>
-      <textarea id="periodNote" rows="4" placeholder="例)〇月〇日と〇月〇日をAさんと交代" style="width:100%;border:1px solid var(--border);border-radius:8px;padding:10px;font-size:14px;margin-bottom:0;background:var(--field);font-family:inherit;">${periodDraft?.note ?? ''}</textarea>
+      <label style="font-size:13px;color:var(--muted);display:block;margin-bottom:4px;">メモ(任意)</label>
+      <textarea id="periodNote" rows="4" placeholder="例)〇月〇日と〇月〇日をAさんと交代" style="width:100%;border:1px solid var(--border);border-radius:8px;padding:10px;font-size:16px;margin-bottom:0;background:var(--field);font-family:inherit;">${periodDraft?.note ?? ''}</textarea>
     </div>
   `;
 }
