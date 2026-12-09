@@ -398,7 +398,7 @@ async function loadHolidaySet() {
 async function loadPeriodDates() {
   const { data } = await sb
     .from('attendance_records')
-    .select('date, hours')
+    .select('date, hours, location_id')
     .eq('employee_id', employee.id)
     .gte('date', dateStr(periodStart))
     .lte('date', dateStr(periodEnd));
@@ -408,6 +408,21 @@ async function loadPeriodDates() {
 
 function periodTotalHours() {
   return periodRecords.reduce((sum, r) => sum + Number(r.hours || 0), 0);
+}
+
+// 複数の清掃場所を担当している人向けに、場所ごとの出勤日数・合計時間を集計する
+function periodBreakdownByLocation() {
+  const map = new Map();
+  for (const r of periodRecords) {
+    if (!map.has(r.location_id)) {
+      const asg = myAssignments.find((a) => a.location_id === r.location_id);
+      map.set(r.location_id, { name: asg ? asg.location_name : '?', days: new Set(), hours: 0 });
+    }
+    const entry = map.get(r.location_id);
+    entry.days.add(r.date);
+    entry.hours += Number(r.hours || 0);
+  }
+  return [...map.values()].map((e) => ({ name: e.name, days: e.days.size, hours: Math.round(e.hours * 10) / 10 }));
 }
 
 function renderCalendarHtml() {
@@ -745,15 +760,20 @@ function renderPeriodConfirmHtml() {
   }
 
   if (periodReviewMode && periodDraft) {
+    const breakdown = periodBreakdownByLocation();
     const days = periodDates.size;
     const hours = Math.round(periodTotalHours() * 10) / 10;
     const reimbTotal = reimbursements.reduce((sum, r) => sum + Number(r.amount), 0);
+    const workRows = breakdown.length > 1
+      ? breakdown.map((b) => `<div class="reviewRow"><span>${b.name}</span><strong>${b.days}日 / ${b.hours}時間</strong></div>`).join('')
+        + `<div class="reviewRow"><span>合計</span><strong>${days}日 / ${hours}時間</strong></div>`
+      : `<div class="reviewRow"><span>出勤日数</span><strong>${days}日</strong></div>
+         <div class="reviewRow"><span>合計時間</span><strong>${hours}時間</strong></div>`;
     return `
       <div class="sectionTitle">出勤簿提出 — 内容の確認</div>
       <div class="card periodCard">
         <p class="locHours" style="text-align:left; margin: 0 0 4px;">${formatPeriodLabel()}の内容です。</p>
-        <div class="reviewRow"><span>出勤日数</span><strong>${days}日</strong></div>
-        <div class="reviewRow"><span>合計時間</span><strong>${hours}時間</strong></div>
+        ${workRows}
         <div class="reviewRow"><span>立替金</span><strong>${reimbTotal > 0 ? reimbTotal.toLocaleString() + '円' : 'なし'}</strong></div>
         ${periodDraft.note ? `<div class="reviewRow"><span>メモ</span><strong>${periodDraft.note}</strong></div>` : ''}
         <p style="text-align:center; font-weight:700; margin: 16px 0 10px;">この内容で間違いないですか?</p>
