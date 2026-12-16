@@ -635,9 +635,9 @@ async function renderConfirmInto(container) {
       <button class="locChoice" id="toggleCorrect" onclick="toggleCorrectForm()" style="margin-top:10px; text-align:center;">時間を変更して出勤</button>
       <div id="correctForm" style="display:none;" class="correctForm">
         <label>開始時刻</label>
-        <input id="actualStart" type="time" value="${selectedAssignment.start_time ?? ''}" />
+        <input id="actualStart" type="time" step="900" value="${selectedAssignment.start_time ?? ''}" />
         <label>終了時刻</label>
-        <input id="actualEnd" type="time" value="${selectedAssignment.start_time ? computeEndTime(selectedAssignment.start_time, selectedAssignment.standard_hours, selectedAssignment.break_minutes) : ''}" />
+        <input id="actualEnd" type="time" step="900" value="${selectedAssignment.start_time ? computeEndTime(selectedAssignment.start_time, selectedAssignment.standard_hours, selectedAssignment.break_minutes) : ''}" />
         <label>休憩時間(分)</label>
         <input id="actualBreak" type="number" step="1" value="${selectedAssignment.break_minutes || 0}" />
         <label>理由</label>
