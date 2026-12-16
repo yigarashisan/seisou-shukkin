@@ -122,8 +122,50 @@
   @media (max-width: 480px) {
     .homeCard { width: 140px; }
   }
+  .title1 {
+    font-weight: 700; font-size: 16px; color: var(--brown);
+    background: var(--field);
+    border-left: 5px solid var(--brown);
+    padding: 5px 12px;
+    margin: 22px 0 12px;
+    border-radius: 0 8px 8px 0;
+  }
+  .title1:first-child { margin-top: 0; }
+  .sub1 { font-weight: 700; font-size: 12.5px; margin: 10px 0 6px 16px; }
+  .flowRow {
+    display: flex;
+    align-items: stretch;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin: 8px 0 14px;
+    break-inside: avoid;
+  }
+  .flowImg { flex: 0 0 auto; width: 210px; }
+  .flowImg img { width: 100%; display: block; border-radius: 8px; border: 1px solid var(--border); }
+  .flowImgCap { flex: 0 0 auto; width: 210px; align-self: center; text-align: center; }
+  .flowImgCap img { width: 100%; display: block; border-radius: 8px; border: 1px solid var(--border); }
+  .flowImgCap .cap { font-size: 13px; font-weight: 700; color: var(--brown); margin-top: 6px; }
+  .flowArrow { flex: 0 0 auto; align-self: center; font-size: 24px; color: var(--brown); font-weight: 700; }
+  .flowText { flex: 1 1 160px; align-self: center; font-size: 13.5px; line-height: 1.7; }
+  .flowTextCol { flex: 1 1 160px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+  .flowTextRow { display: flex; align-items: flex-start; gap: 8px; font-size: 13.5px; line-height: 1.6; }
+  .flowTextRow .flowArrow { font-size: 18px; align-self: flex-start; margin-top: 1px; }
+  .flowDown { text-align: center; font-size: 24px; color: var(--brown); font-weight: 700; margin: 2px 0; }
+  .subDetail { display: block; margin: 4px 0 0 16px; font-size: 12px; font-weight: 400; line-height: 1.6; }
+  .smallText { font-size: 12px; }
+  .detailImg { display: block; width: 150px; margin-top: 8px; border-radius: 6px; border: 1px solid var(--border); }
+  .numBadge {
+    display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--brown); color: #fff; font-weight: 700; font-size: 12px;
+  }
+  @media (max-width: 480px) {
+    .flowImg { width: 150px; }
+    .flowImgCap { width: 150px; }
+  }
   @page { size: A4; margin: 12mm; }
   @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }
     body { background: #fff; }
     .sheet { max-width: none; padding: 0 14px; }
     .step { break-inside: avoid; }
@@ -131,14 +173,40 @@
     .homeCheck img { max-width: 260px; }
     .homeCard { width: 130px; }
     .homeDone .homeImgWrap { width: 110px; }
+    .step.iconPage { padding: 12px 16px; }
+    .flowImg { width: 145px; }
+    .flowImgCap { width: 145px; }
+    .flowImgCap .cap { font-size: 11.5px; }
+    .flowRow { margin: 14px 0 28px; gap: 10px; }
+    .flowText, .flowTextRow, .step p { font-size: 12px; line-height: 1.5; }
+    .title1 { margin: 20px 0 12px; font-size: 14px; padding: 3px 10px; }
+    .sub1 { margin: 12px 0 6px 14px; font-size: 11.5px; }
+    .subDetail { font-size: 11px; margin-left: 14px; }
+    .smallText { font-size: 11px; }
+    #irregRow1 { margin-top: 35px !important; }
+    #irregRow2 { margin-top: -14px !important; }
+    #reimbRow1 { margin-top: -8px !important; }
+    #reimbRow2 { margin-top: -1px !important; }
+    #fixRow1 { margin-top: 3px !important; }
+    #fixRow2 { margin-top: 44px !important; }
+    #confirmRow1 { margin-top: 82px !important; }
+    .flowDown { margin: 34px 0; font-size: 18px; }
+    .detailImg { width: 130px; }
+    #submitPage .flowImg, #submitPage .flowImgCap { width: 170px; }
+    #submitPage .flowText, #submitPage .flowTextRow, #submitPage .step p { font-size: 13.5px; line-height: 1.55; }
+    #submitPage .title1 { font-size: 15px; padding: 4px 11px; }
+    #submitPage .title1 .warnText { font-size: 20px !important; }
+    #submitPage .smallText { font-size: 12.5px; }
+    #submitPage .numBadge { width: 24px; height: 24px; font-size: 13px; }
+    #submitPage .btnSample { font-size: 13.5px; padding: 6px 13px; }
+    #submitPage .flowRow { margin: 15px 0 30px; gap: 12px; }
+    #submitPage .flowDown { font-size: 20px; margin: 36px 0; }
+    #submitPage .detailImg { width: 150px; }
   }
 </style>
 </head>
 <body>
 <div class="sheet">
-  <h1>清掃出勤管理 — 使い方</h1>
-  <p class="sub">QRコードを読み取って開いた画面の使い方をご案内します</p>
-
   <div class="step iconPage">
     <div class="stepHead"><div class="stepTitle" style="margin-left:0;">ホーム画面に追加(iPhoneの場合)</div></div>
     <p>QRコードを読み取ったら、まず名前と清掃場所が合っているか確認してください。</p>
@@ -207,41 +275,98 @@
     </div>
   </div>
 
-  <div class="step">
-    <div class="stepHead"><div class="stepNum">1</div><div class="stepTitle">出勤の記録</div></div>
-    <p>清掃に行った日は、カレンダーでその日を選び、次の3つのボタンから選んでください。</p>
-    <p>
-      <span class="btnSample main">時間通り出勤</span> … いつもの時間通りに出勤したとき(基本はこちら)
+  <div class="step iconPage">
+    <h1 style="margin:0 0 16px;">清掃出勤管理 — 使い方</h1>
+
+    <p class="title1" style="margin-top:0;">・出勤の記録</p>
+
+    <div class="flowRow">
+      <div class="flowImg"><img src="flow-step1.png" alt="カレンダー画面"></div>
+      <div class="flowText">
+        <p class="sub1" style="margin:0 0 8px;">(通常出勤の場合)</p>
+        <strong>① 日にちの確認</strong>
+        <span class="subDetail">開くと、その日が茶色く塗りつぶされています。<br>※ その日以前を入力する時は、該当日を押して、選んだ日が茶色く塗られていることを確認してください。</span>
+      </div>
+    </div>
+    <div class="flowRow">
+      <div class="flowImg"><img src="flow-step2.png" alt="時間通り出勤ボタン"></div>
+      <div class="flowText" style="flex:0 0 auto;"><strong>② <span class="btnSample main">時間通り出勤</span> をタップ</strong></div>
+      <div class="flowImgCap">
+        <img src="flow-step3.png" alt="記録済み画面">
+        <div class="cap">✅ この画面が出ればOK!</div>
+      </div>
+    </div>
+
+    <div class="flowRow">
+      <div class="flowImg"><img src="flow-step2.png" alt="時間を変更して出勤・別の場所に出勤ボタン"></div>
+      <div class="flowTextCol" style="justify-content:flex-start;">
+        <p class="sub1" style="margin:0;">(イレギュラーな場合)</p>
+        <div class="flowTextRow" id="irregRow1" style="margin-top:64px;"><span class="flowArrow">→</span><span class="smallText">いつもと時間が違ったとき(開始・終了時刻と理由を入力)</span></div>
+        <div class="flowTextRow" id="irregRow2" style="margin-top:-6px;"><span class="flowArrow">→</span><span class="smallText">いつもと違う場所に代打で出勤した場合など</span></div>
+      </div>
+    </div>
+
+    <p class="title1">・立替金がある場合</p>
+    <div class="flowRow">
+      <div class="flowImgCap">
+        <img src="reimb-step1.png" alt="立替金の入力ボタン">
+        <div class="cap">ここをタップ</div>
+      </div>
+      <div class="flowArrow">→</div>
+      <div class="flowImg"><img src="reimb-step2.png" alt="金額と内容を入力"></div>
+      <div class="flowTextCol" style="justify-content:flex-start;">
+        <p style="margin:0; font-weight:700;">(例)</p>
+        <div class="flowTextRow" id="reimbRow1" style="margin-top:-2px;">金額：<strong>合計した金額</strong></div>
+        <div class="flowTextRow" id="reimbRow2" style="margin-top:-3px;">内容：「台所洗剤1,トイレクリーナー2」</div>
+      </div>
+    </div>
+
+    <p class="title1">・記入した内容を訂正したい場合</p>
+    <p style="margin-left:16px;">訂正はできません。<span class="warnText">取り消しを押して、再度登録してください。</span></p>
+    <div class="flowRow">
+      <div class="flowImg"><img src="card-history.png" alt="取消ボタンと最近の記録"></div>
+      <div class="flowTextCol" style="justify-content:flex-start;">
+        <div class="flowTextRow" id="fixRow1" style="margin-top:1px;"><span class="numBadge">1</span><span>×ボタンで削除。</span></div>
+        <div class="flowTextRow" id="fixRow2" style="margin-top:91px;"><span class="numBadge">2</span><span>内容を確認したい時はこちらの「▶」ボタンを押すと、該当月の一覧が出ます。</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step iconPage" id="submitPage">
+    <p class="title1" style="display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+      <span>・提出方法</span>
+      <span class="warnText" style="font-size:19px;">20日までに提出</span>
     </p>
-    <p>
-      <span class="btnSample sub">時間を変更して出勤</span> … いつもと時間が違ったとき(開始・終了時刻と理由を入力)
-    </p>
-    <p>
-      <span class="btnSample sub">別の場所に出勤</span> … いつもと違う清掃場所に出勤したとき(代打など)
-    </p>
-  </div>
 
-  <div class="step">
-    <div class="stepHead"><div class="stepNum">2</div><div class="stepTitle">立替金の入力</div></div>
-    <p>出勤を記録した後の画面に、<span class="btnSample sub">立替金の入力</span> ボタンがあります。</p>
-    <p>清掃用品などをご自身で購入された場合は、このボタンから金額と内容を入力してください(1日1件)。</p>
-  </div>
+    <div class="flowRow">
+      <div class="flowImg"><img src="submit-combined.png" alt="最近の記録・立替金・出勤簿提出・メモ欄"></div>
+      <div class="flowTextCol">
+        <div class="flowTextRow"><span class="numBadge">1</span><span>「▶」ボタンを押して、該当月の一覧をチェック。<img src="詳細.png" alt="該当月の一覧表示" class="detailImg"></span></div>
+        <div class="flowTextRow"><span class="numBadge">2</span><span>メモ欄で知らせたいことがある場合は、こちらに入力。</span></div>
+        <div class="flowTextRow"><span class="numBadge">3</span><span><span class="btnSample submit">出勤簿提出</span> をタップして提出<br><span class="smallText">(まだ提出完了ではありません)</span></span></div>
+      </div>
+    </div>
+    <div class="flowDown">↓</div>
 
-  <div class="step">
-    <div class="stepHead"><div class="stepNum">3</div><div class="stepTitle">出勤簿提出(月末の確定)</div></div>
-    <p>締め日(20日)までに、その期間の内容に間違いがなければ、画面下の <span class="btnSample submit">出勤簿提出</span> ボタンを押してください。</p>
-    <p>出勤日数・合計時間・立替金・メモの内容が表示されるので、確認してから「はい、提出する」を押すと確定します。</p>
-    <p>提出した後は、内容を変更できなくなります。提出した後に間違いに気づいた場合は、事務所までご連絡ください。</p>
-  </div>
+    <div class="flowRow">
+      <div class="flowImg"><img src="confirm-combined.png" alt="内容の確認画面"></div>
+      <div class="flowTextCol" style="justify-content:flex-start;">
+        <div class="flowTextRow" id="confirmRow1" style="margin-top:94px;"><span class="numBadge">4</span><span>出勤日数・時間・立替金に間違いがなければ、<span class="btnSample submit">はい、提出する</span> をタップ。</span></div>
+      </div>
+    </div>
+    <div class="flowTextRow smallText" style="margin:6px 0 0;"><span class="numBadge">※</span><span>違っている場合は、戻って確認してください。</span></div>
+    <div class="flowDown">↓</div>
 
-  <div class="step">
-    <div class="stepHead"><div class="stepNum">4</div><div class="stepTitle">記録を間違えたときの直し方</div></div>
-    <p>出勤を記録した画面の右上にある <span class="btnSample x">✕</span> ボタンを押すと、その日の記録を取り消せます。</p>
-    <p>取り消した後、もう一度正しい内容で記録し直してください。</p>
-  </div>
+    <div class="flowRow">
+      <div class="flowImg"><img src="confirm-step2.png" alt="提出済みの表示"></div>
+      <div class="flowText"><strong>✅ この画面が出れば提出完了!</strong></div>
+    </div>
 
-  <div class="footer">
-    わからないことがあれば、いつでも事務所までお問い合わせください。
+    <p class="warnText" style="margin-top:32px;">※ 提出完了後は訂正できません。訂正したい場合は、事務所まで連絡ください。</p>
+
+    <div class="footer">
+      わからないことがあれば、いつでも事務所までお問い合わせください。
+    </div>
   </div>
 </div>
 </body>
