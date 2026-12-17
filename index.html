@@ -637,7 +637,7 @@ async function renderConfirmInto(container) {
         ${reimbursementStatusHtml()}
         ${(!reimbursementForDate(selectedDate) && !isPeriodLocked()) ? `<button class="locChoice" id="toggleReimb" onclick="toggleReimbForm()" style="margin: 10px auto 0; width: 60%; display: block; text-align: center; color: var(--brown);">立替金の入力</button>` : ''}
         ${reimbursementFormHtml()}
-        <button class="closeBtn" onclick="closeScreen()" style="margin: 14px auto 0; width: 60%; display: block;">閉じる</button>
+        <button class="closeBtn" onclick="closeScreen()" style="margin: 14px auto 0; width: 85%; display: block;">閉じる</button>
         ${isPeriodLocked() ? '' : `<button class="linklike" onclick="deleteRecord('${existing.id}')" style="margin-top:14px;">入力を間違えた場合はこちら(取消)</button>`}
       </div>
       ${myAssignments.length > 1 ? `<button class="linklike" onclick="renderChoiceInto(document.getElementById('daySection'), myAssignments)">別の場所を記録する</button>` : ''}
@@ -888,7 +888,7 @@ function reimbursementFormHtml() {
       <input id="reimbAmount" type="number" step="1" min="0" placeholder="例: 500" />
       <label>内容</label>
       <input id="reimbContent" type="text" placeholder="例：トイレクリーナー３、台所洗剤２" />
-      <button class="bigbtn" onclick="addReimbursementForSelectedDate()" style="width:60%; margin:10px auto 0; display:block;">立替金を登録する</button>
+      <button class="bigbtn" onclick="addReimbursementForSelectedDate()" style="width:85%; margin:10px auto 0; display:block; font-size:19px; white-space:nowrap;">立替金を登録する</button>
     </div>
   `;
 }
