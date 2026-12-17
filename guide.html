@@ -101,6 +101,12 @@
     box-shadow: 0 1px 3px rgba(0,0,0,.25);
   }
   .homeCard .cap { font-size: 11.5px; line-height: 1.5; margin-top: 6px; text-align: center; }
+  .qrIcon {
+    width: 100%; aspect-ratio: 1; border-radius: 8px;
+    background: var(--field); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px;
+  }
   .warnText { color: var(--coral); font-weight: 700; }
   .homeDone {
     display: flex;
@@ -170,43 +176,62 @@
     .sheet { max-width: none; padding: 0 14px; }
     .step { break-inside: avoid; }
     .iconPage { break-after: page; page-break-after: always; }
-    .homeCheck img { max-width: 260px; }
-    .homeCard { width: 130px; }
-    .homeDone .homeImgWrap { width: 110px; }
-    .step.iconPage { padding: 12px 16px; }
-    .flowImg { width: 145px; }
-    .flowImgCap { width: 145px; }
-    .flowImgCap .cap { font-size: 11.5px; }
-    .flowRow { margin: 14px 0 28px; gap: 10px; }
-    .flowText, .flowTextRow, .step p { font-size: 12px; line-height: 1.5; }
-    .title1 { margin: 20px 0 12px; font-size: 14px; padding: 3px 10px; }
-    .sub1 { margin: 12px 0 6px 14px; font-size: 11.5px; }
-    .subDetail { font-size: 11px; margin-left: 14px; }
-    .smallText { font-size: 11px; }
-    #irregRow1 { margin-top: 35px !important; }
-    #irregRow2 { margin-top: -14px !important; }
-    #reimbRow1 { margin-top: -8px !important; }
-    #reimbRow2 { margin-top: -1px !important; }
-    #fixRow1 { margin-top: 3px !important; }
-    #fixRow2 { margin-top: 44px !important; }
-    #confirmRow1 { margin-top: 82px !important; }
-    .flowDown { margin: 34px 0; font-size: 18px; }
-    .detailImg { width: 130px; }
-    #submitPage .flowImg, #submitPage .flowImgCap { width: 170px; }
-    #submitPage .flowText, #submitPage .flowTextRow, #submitPage .step p { font-size: 13.5px; line-height: 1.55; }
-    #submitPage .title1 { font-size: 15px; padding: 4px 11px; }
-    #submitPage .title1 .warnText { font-size: 20px !important; }
-    #submitPage .smallText { font-size: 12.5px; }
-    #submitPage .numBadge { width: 24px; height: 24px; font-size: 13px; }
-    #submitPage .btnSample { font-size: 13.5px; padding: 6px 13px; }
-    #submitPage .flowRow { margin: 15px 0 30px; gap: 12px; }
-    #submitPage .flowDown { font-size: 20px; margin: 36px 0; }
-    #submitPage .detailImg { width: 150px; }
+    .step.iconPage { padding: 14px 18px; }
+    .stepTitle { font-size: 19px; }
+    .homeCheck img { max-width: 300px; }
+    .homeCard { width: 150px; }
+    .homeCard .cap { font-size: 13px; }
+    .homeDone .homeImgWrap { width: 125px; }
+    .doneBadge { font-size: 15px; }
+    .homeDoneText p { font-size: 13.5px; }
+    .homeNum { width: 25px; height: 25px; top: -9px; left: -9px; font-size: 13.5px; }
+    .qrIcon { font-size: 44px; }
+    .flowImg { width: 170px; }
+    .flowImgCap { width: 170px; }
+    .flowImgCap .cap { font-size: 13px; }
+    .flowRow { margin: 16px 0 32px; gap: 12px; }
+    .flowText, .flowTextRow, .step p { font-size: 13.5px; line-height: 1.55; }
+    .title1 { margin: 20px 0 13px; font-size: 15.5px; padding: 4px 12px; }
+    .sub1 { margin: 12px 0 6px 14px; font-size: 12.5px; }
+    .subDetail { font-size: 12.5px; margin-left: 14px; }
+    .smallText { font-size: 12.5px; }
+    .numBadge { width: 25px; height: 25px; font-size: 13.5px; }
+    .btnSample { font-size: 14px; padding: 6px 13px; }
+    .flowDown { margin: 36px 0; font-size: 20px; }
+    .detailImg { width: 150px; }
+    #irregRow1 { margin-top: 0px !important; }
+    #irregRow2 { margin-top: 0px !important; }
+    #reimbRow1 { margin-top: 0px !important; }
+    #reimbRow2 { margin-top: 0px !important; }
+    #fixRow1 { margin-top: 0px !important; }
+    #fixRow2 { margin-top: 0px !important; }
+    #confirmRow1 { margin-top: 0px !important; }
   }
 </style>
 </head>
 <body>
 <div class="sheet">
+  <div class="step iconPage">
+    <h1 style="margin:0 0 16px;">清掃出勤管理 — 使い方</h1>
+    <p class="title1" style="margin-top:0;">・QRコードの読み取り方</p>
+    <p>お配りしたQRコードを、スマートフォンのカメラで読み取ってください。</p>
+    <div class="homeGrid">
+      <div class="homeCard">
+        <div class="homeImgWrap qrIconWrap"><span class="homeNum">1</span><div class="qrIcon">📷</div></div>
+        <div class="cap">「カメラ」アプリを開く。(iPhoneは標準のカメラでOK。Androidは機種により「カメラ」か「Googleレンズ」)</div>
+      </div>
+      <div class="homeCard">
+        <div class="homeImgWrap qrIconWrap"><span class="homeNum">2</span><div class="qrIcon">▦</div></div>
+        <div class="cap">QRコードにカメラを向ける。(シャッターは押さなくて大丈夫です)</div>
+      </div>
+      <div class="homeCard">
+        <div class="homeImgWrap qrIconWrap"><span class="homeNum">3</span><div class="qrIcon">🔗</div></div>
+        <div class="cap">画面上部に出てきたリンク(通知・バナー)をタップ。</div>
+      </div>
+    </div>
+    <p class="warnText" style="margin-top:14px;">※ うまく読み取れない場合は、事務所までご連絡ください。</p>
+  </div>
+
   <div class="step iconPage">
     <div class="stepHead"><div class="stepTitle" style="margin-left:0;">ホーム画面に追加(iPhoneの場合)</div></div>
     <p>QRコードを読み取ったら、まず名前と清掃場所が合っているか確認してください。</p>
@@ -276,8 +301,6 @@
   </div>
 
   <div class="step iconPage">
-    <h1 style="margin:0 0 16px;">清掃出勤管理 — 使い方</h1>
-
     <p class="title1" style="margin-top:0;">・出勤の記録</p>
 
     <div class="flowRow">
@@ -306,7 +329,10 @@
       </div>
     </div>
 
-    <p class="title1">・立替金がある場合</p>
+  </div>
+
+  <div class="step iconPage">
+    <p class="title1" style="margin-top:0;">・立替金がある場合</p>
     <div class="flowRow">
       <div class="flowImgCap">
         <img src="reimb-step1.png" alt="立替金の入力ボタン">

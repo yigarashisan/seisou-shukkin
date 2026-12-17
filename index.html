@@ -48,7 +48,7 @@
     --border: #E8DDC8;
     --field: #F8F3E8;
     --ink: #3A342E;
-    --muted: #6B7A8D;
+    --muted: #4A5568;
     --brown: #7c5d48;
     --green: #5E9C6B;
     --coral: #F7877C;
@@ -90,7 +90,7 @@
   }
   .bigbtn:active { opacity: 0.85; }
   .bigbtn.submitBtn { background: var(--brown); }
-  .periodCard { border: 2px solid var(--brown); }
+  .periodCard { border: 2px solid var(--brown); background: var(--field); }
   .reviewRow {
     display: flex; justify-content: space-between; align-items: baseline;
     padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 16px;
@@ -114,23 +114,6 @@
     font-family: inherit;
     -webkit-appearance: none;
     appearance: none;
-  }
-  .closeX {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    border: none;
-    background: var(--coral);
-    color: #fff;
-    font-size: 18px;
-    line-height: 1;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
   }
   .linklike {
     display: block;
@@ -160,9 +143,9 @@
   .doneIcon { font-size: 48px; text-align: center; margin-bottom: 8px; }
   .doneMsg { text-align: center; font-size: 18px; font-weight: 700; margin-bottom: 4px; }
   .doneSub { text-align: center; font-size: 14px; color: var(--muted); }
-  .sectionTitle { font-size: 14px; color: var(--brown); font-weight: 600; margin: 24px 0 8px; }
+  .sectionTitle { font-size: 17px; color: var(--brown); font-weight: 600; margin: 24px 0 8px; }
   .historyDetails { margin: 24px 0 8px; }
-  .historyDetails summary { cursor: pointer; color: var(--brown); font-size: 14px; font-weight: 600; }
+  .historyDetails summary { cursor: pointer; color: var(--brown); font-size: 17px; font-weight: 600; }
   .histRow {
     display: flex; justify-content: space-between; align-items: center;
     padding: 10px 0; border-bottom: 1px solid #F3EFE4; font-size: 14px;
@@ -603,14 +586,15 @@ async function renderConfirmInto(container) {
   const dateLbl = isToday ? '本日' : dateLabel(selectedDate);
   if (existing) {
     container.innerHTML = `
-      <div class="card" style="position:relative;">
-        ${isPeriodLocked() ? '' : `<button class="closeX" onclick="deleteRecord('${existing.id}')" aria-label="記録の取消">✕</button>`}
+      <div class="card">
         <div class="doneIcon">✅</div>
         <div class="doneMsg">${dateLbl}の記録は入力済みです</div>
         <div class="doneSub">${selectedAssignment.location_name} / ${recordDetailLabel(existing, selectedAssignment)}</div>
+        <div class="doneSub" style="margin-top:6px; font-weight:600;">これで本日の記録は完了です。このあと操作は必要ありません。</div>
         ${reimbursementStatusHtml()}
         ${(!reimbursementForDate(selectedDate) && !isPeriodLocked()) ? `<button class="locChoice" id="toggleReimb" onclick="toggleReimbForm()" style="margin: 10px auto 0; width: 60%; display: block; text-align: center; color: var(--brown);">立替金の入力</button>` : ''}
         ${reimbursementFormHtml()}
+        ${isPeriodLocked() ? '' : `<button class="linklike" onclick="deleteRecord('${existing.id}')" style="margin-top:14px;">入力を間違えた場合はこちら(取消)</button>`}
       </div>
       ${myAssignments.length > 1 ? `<button class="linklike" onclick="renderChoiceInto(document.getElementById('daySection'), myAssignments)">別の場所を記録する</button>` : ''}
     `;
@@ -800,9 +784,10 @@ function renderPeriodConfirmHtml() {
   }
 
   return `
-    <div class="sectionTitle">出勤簿提出</div>
+    <div class="sectionTitle">📅 出勤簿提出(月に1回だけ)</div>
     <div class="card periodCard">
       <p class="locHours" style="margin: 0 0 8px;">${formatPeriodLabel()}</p>
+      <p class="doneSub" style="margin: 0 0 14px; font-weight:600;">毎日の記録とは別の操作です。この期間の記録がすべて終わったら、20日になってから、月に1回だけ押してください。</p>
       <button class="bigbtn submitBtn" onclick="confirmPeriod()">出勤簿提出</button>
       <p class="locHours" style="margin: 8px 0 14px;">20日までに提出してください。</p>
       <label style="font-size:15px;color:var(--muted);display:block;margin-bottom:4px;">メモ(任意)</label>
