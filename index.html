@@ -637,7 +637,7 @@ async function renderConfirmInto(container) {
         ${reimbursementStatusHtml()}
         ${(!reimbursementForDate(selectedDate) && !isPeriodLocked()) ? `<button class="locChoice" id="toggleReimb" onclick="toggleReimbForm()" style="margin: 10px auto 0; width: 60%; display: block; text-align: center; color: var(--brown);">立替金の入力</button>` : ''}
         ${reimbursementFormHtml()}
-        <button class="closeBtn" onclick="closeScreen()">閉じる</button>
+        <button class="closeBtn" onclick="closeScreen()" style="margin: 14px auto 0; width: 60%; display: block;">閉じる</button>
         ${isPeriodLocked() ? '' : `<button class="linklike" onclick="deleteRecord('${existing.id}')" style="margin-top:14px;">入力を間違えた場合はこちら(取消)</button>`}
       </div>
       ${myAssignments.length > 1 ? `<button class="linklike" onclick="renderChoiceInto(document.getElementById('daySection'), myAssignments)">別の場所を記録する</button>` : ''}
