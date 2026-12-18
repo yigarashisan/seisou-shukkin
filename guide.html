@@ -108,6 +108,36 @@
     font-size: 48px;
   }
   .warnText { color: var(--coral); font-weight: 700; }
+  .warnBox {
+    display: inline-block;
+    background: #FBE4E1;
+    border: 1.5px solid #E8988D;
+    color: #B3261E;
+    font-weight: 700;
+    border-radius: 10px;
+    padding: 8px 14px;
+    margin-top: 10px;
+  }
+  .qrImgBox {
+    flex: 0 0 auto;
+    width: 230px;
+    height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--field);
+    overflow: hidden;
+  }
+  .qrImgBox img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .qrImgBox .homeNum { top: 6px; left: 6px; }
   .homeDone {
     display: flex;
     align-items: center;
@@ -180,6 +210,8 @@
     .homeCheck img { max-width: 260px; }
     .homeCard { width: 130px; }
     .homeDone .homeImgWrap { width: 110px; }
+    .qrImgBox { width: 158px; height: 170px; }
+    .warnBox { font-size: 14px; padding: 7px 12px; }
     .qrIcon { font-size: 44px; }
     .flowImg { width: 170px; }
     .flowImgCap { width: 170px; }
@@ -207,53 +239,78 @@
 <body>
 <div class="sheet">
   <div class="step iconPage">
-    <h1 style="margin:0 0 16px;">清掃出勤管理 — 使い方</h1>
-    <p class="title1" style="margin-top:0;">・QRコードの読み取り方</p>
-    <p>お配りしたQRコードを、スマートフォンのカメラで読み取ってください。</p>
-    <div class="homeGrid">
-      <div class="homeCard">
-        <div class="homeImgWrap qrIconWrap"><span class="homeNum">1</span><div class="qrIcon">📷</div></div>
-        <div class="cap">「カメラ」アプリを開く。(iPhoneは標準のカメラでOK。Androidは機種により「カメラ」か「Googleレンズ」)</div>
-      </div>
-      <div class="homeCard">
-        <div class="homeImgWrap qrIconWrap"><span class="homeNum">2</span><div class="qrIcon">▦</div></div>
-        <div class="cap">QRコードにカメラを向ける。(シャッターは押さなくて大丈夫です)</div>
-      </div>
-      <div class="homeCard">
-        <div class="homeImgWrap qrIconWrap"><span class="homeNum">3</span><div class="qrIcon">🔗</div></div>
-        <div class="cap">画面上部に出てきたリンク(通知・バナー)をタップ。</div>
+    <h1 style="margin:0 0 10px;">清掃出勤管理 — 使い方</h1>
+    <p class="title1" style="margin-top:0;">・QRコードの読み取り方(iPhoneの場合)</p>
+
+    <div class="flowRow" style="margin:0 0 16px 16px;">
+      <div class="qrImgBox" style="width:300px; height:400px;"><img src="qr-iphone1.png" alt="iPhoneのカメラでQRコードを読み取る"></div>
+      <div class="flowText">カメラでQRコードを読み取ると、下に黄色いリンクが表示されるのでタップ。</div>
+    </div>
+
+    <p class="sub1" style="margin:4px 0 8px 16px;">(読み取れたら)</p>
+    <div class="flowRow" style="margin:0 0 8px 16px;">
+      <div class="qrImgBox" style="width:300px; height:408px;"><img src="home-step0.png" alt="名前と清掃場所の確認画面"></div>
+      <div class="flowText">
+        <p style="margin:0;">この画面が出れば、正しく読み取れています。</p>
+        <p style="margin:14px 0 0;">名前と清掃場所が合っているか確認してください。</p>
       </div>
     </div>
-    <p class="warnText" style="margin-top:14px;">※ うまく読み取れない場合は、事務所までご連絡ください。</p>
+
+    <div style="text-align:center;"><p class="warnBox">※ うまく読み取れない場合は、事務所までご連絡ください。</p></div>
   </div>
 
   <div class="step iconPage">
-    <div class="stepHead"><div class="stepTitle" style="margin-left:0;">ホーム画面に追加(iPhoneの場合)</div></div>
-    <p>QRコードを読み取ったら、まず名前と清掃場所が合っているか確認してください。</p>
-    <div class="homeCheck">
-      <img src="home-step0.png" alt="名前と清掃場所の確認画面">
+    <h1 style="margin:0 0 10px;">清掃出勤管理 — 使い方</h1>
+    <p class="title1" style="margin-top:0;">・QRコードの読み取り方(Androidの場合)</p>
+
+    <div class="flowRow" style="margin:0 0 10px 16px;">
+      <div class="qrImgBox" style="width:245px; height:104px;"><img src="qr-android1.png" alt="Googleのカメラのマークをタップ"></div>
+      <div class="flowText">
+        <p style="margin:0;"><img src="google-icon.png" alt="Googleアプリのアイコン" style="height:1.3em; vertical-align:-0.3em; margin:0 2px 0 0;">Googleアプリ(または検索バー)のカメラのマークをタップ。</p>
+        <p style="margin:10px 0 0;">または<img src="lens-icon.png" alt="Googleレンズのアイコン" style="height:1.3em; vertical-align:-0.3em; margin:0 2px;">「Googleレンズ」をタップ。</p>
+      </div>
     </div>
-    <p>次に、下の手順でホーム画面にアイコンを追加してください(iPhoneの場合)。</p>
-    <div class="homeGrid">
-      <div class="homeCard">
+    <div class="flowRow" style="margin:0 0 16px 16px;">
+      <div class="qrImgBox" style="width:245px; height:341px;"><img src="qr-android2.png" alt="QRコードを読み取りリンクをタップ(※の場所をタップ)"></div>
+      <div class="flowText">QRコードにカメラを向け、出てきたリンクをタップ。</div>
+    </div>
+
+    <p class="sub1" style="margin:4px 0 8px 16px;">(読み取れたら)</p>
+    <div class="flowRow" style="margin:0 0 8px 16px;">
+      <div class="qrImgBox" style="width:245px; height:333px;"><img src="home-step0.png" alt="名前と清掃場所の確認画面"></div>
+      <div class="flowText">
+        <p style="margin:0;">この画面が出れば、正しく読み取れています。</p>
+        <p style="margin:14px 0 0;">名前と清掃場所が合っているか確認してください。</p>
+      </div>
+    </div>
+
+    <div style="text-align:center;"><p class="warnBox">※ うまく読み取れない場合は、事務所までご連絡ください。</p></div>
+  </div>
+
+  <div class="step iconPage">
+    <p class="title1" style="margin-top:0;">・ホーム画面に追加(iPhoneの場合)</p>
+    <div class="homeGrid" style="margin:0 0 18px;">
+      <div class="homeCard" style="width:160px;">
         <div class="homeImgWrap"><span class="homeNum">1</span><img src="home-step1.png" alt="画面いちばん下の三本線メニュー"></div>
         <div class="cap">画面を一番下までスクロールし、三本線のメニューをタップ。</div>
       </div>
-      <div class="homeCard">
+      <div class="homeCard" style="width:160px;">
         <div class="homeImgWrap"><span class="homeNum">2</span><img src="home-step2.png" alt="メニューの共有をタップ"></div>
         <div class="cap">メニューが出たら「共有」をタップ。</div>
       </div>
-      <div class="homeCard">
+    </div>
+    <div class="homeGrid" style="margin:0 0 18px;">
+      <div class="homeCard" style="width:160px;">
         <div class="homeImgWrap"><span class="homeNum">3</span><img src="home-step3.png" alt="共有シートでホーム画面に追加をタップ"></div>
         <div class="cap">下にスクロールして「ホーム画面に追加」をタップ。</div>
       </div>
-      <div class="homeCard">
+      <div class="homeCard" style="width:160px;">
         <div class="homeImgWrap"><span class="homeNum">4</span><img src="home-step4.png" alt="ウェブアプリとして開くをオフにして追加ボタンをタップ"></div>
         <div class="cap">確認画面が出たら、<span class="warnText">「ウェブアプリとして開く」を必ずオフにしてから</span>、右上の「追加」をタップ。(オンのままだと正しく開けません)</div>
       </div>
     </div>
     <div class="homeDone">
-      <div class="homeImgWrap"><span class="homeNum">5</span><img src="home-step5.png" alt="ホーム画面に追加されたアイコン"></div>
+      <div class="homeImgWrap" style="width:160px;"><span class="homeNum">5</span><img src="home-step5.png" alt="ホーム画面に追加されたアイコン"></div>
       <div class="homeDoneText">
         <div class="doneBadge">✅ これで完成です</div>
         <p>ホーム画面にアイコンが追加されました。次回からはこちらをタップしてください。</p>
@@ -262,32 +319,29 @@
   </div>
 
   <div class="step iconPage">
-    <div class="stepHead"><div class="stepTitle" style="margin-left:0;">ホーム画面に追加(Androidの場合)</div></div>
-    <p>QRコードを読み取ったら、まず名前と清掃場所が合っているか確認してください。</p>
-    <div class="homeCheck">
-      <img src="android-step0.png" alt="名前と清掃場所の確認画面">
-    </div>
-    <p>次に、画面右上の「⋮」(3点メニュー)をタップし、下の手順でホーム画面にアイコンを追加してください。</p>
-    <div class="homeGrid">
-      <div class="homeCard">
-        <div class="homeImgWrap"><span class="homeNum">1</span><img src="android-step1.png" alt="メニューのホーム画面に追加をタップ"></div>
-        <div class="cap">「ホーム画面に追加」をタップ。</div>
+    <p class="title1" style="margin-top:0;">・ホーム画面に追加(Androidの場合)</p>
+    <div class="homeGrid" style="margin:0 0 6px;">
+      <div class="homeCard" style="width:144px;">
+        <div class="homeImgWrap"><span class="homeNum">1</span><img src="android-step1.png" alt="画面右上の3点メニューをタップ"></div>
+        <div class="cap">画面右上の「⋮」(3点メニュー)をタップ。</div>
       </div>
-      <div class="homeCard">
-        <div class="homeImgWrap"><span class="homeNum">2</span><img src="android-step2.png" alt="ショートカットを作成をタップ"></div>
+      <div class="homeCard" style="width:144px;">
+        <div class="homeImgWrap"><span class="homeNum">2</span><img src="android-step1-menu.png" alt="下にスクロールしてホーム画面に追加をタップ"></div>
+        <div class="cap"><span class="warnText">下にスクロールして</span>「ホーム画面に追加」を探し、タップ。</div>
+      </div>
+    </div>
+    <div class="homeGrid" style="margin:0 0 6px;">
+      <div class="homeCard" style="width:144px;">
+        <div class="homeImgWrap"><span class="homeNum">3</span><img src="android-step2.png" alt="ショートカットを作成をタップ"></div>
         <div class="cap">「ショートカットを作成」をタップ。</div>
       </div>
-      <div class="homeCard">
-        <div class="homeImgWrap"><span class="homeNum">3</span><img src="android-step3.png" alt="追加ボタンをタップ"></div>
-        <div class="cap">名前を確認して「追加」をタップ。</div>
-      </div>
-      <div class="homeCard">
-        <div class="homeImgWrap"><span class="homeNum">4</span><img src="android-step4.png" alt="ホーム画面に追加しましたの表示"></div>
-        <div class="cap">「清掃出勤管理をホーム画面に追加しました」の表示が出たら完了。</div>
+      <div class="homeCard" style="width:144px;">
+        <div class="homeImgWrap"><span class="homeNum">4</span><img src="android-step3.png" alt="追加ボタンをタップ"></div>
+        <div class="cap">名前を確認して「追加」をタップ。(機種によっては「ホーム画面に追加しました」の表示が出ることもあります)</div>
       </div>
     </div>
     <div class="homeDone">
-      <div class="homeImgWrap"><span class="homeNum">5</span><img src="android-step5.png" alt="ホーム画面に追加されたアイコン"></div>
+      <div class="homeImgWrap" style="width:144px;"><span class="homeNum">5</span><img src="android-step5.png" alt="ホーム画面に追加されたアイコン"></div>
       <div class="homeDoneText">
         <div class="doneBadge">✅ これで完成です</div>
         <p>ホーム画面にアイコンが追加されました。次回からはこちらをタップしてください。</p>
