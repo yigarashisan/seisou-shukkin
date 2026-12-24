@@ -65,7 +65,7 @@
   .btnSample.x { background: var(--coral); border-radius: 50%; width: 22px; height: 22px; text-align: center; padding: 0; line-height: 22px; }
   .footer {
     text-align: center; font-size: 12px; color: var(--muted);
-    margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border);
+    margin-top: 2px; padding-top: 4px; border-top: 1px solid var(--border);
   }
   .homeCheck { text-align: center; margin: 14px 0 16px; break-inside: avoid; }
   .homeCheck img {
@@ -107,7 +107,7 @@
     display: flex; align-items: center; justify-content: center;
     font-size: 48px;
   }
-  .warnText { color: var(--coral); font-weight: 700; }
+  .warnText { color: #B3261E; font-weight: 700; }
   .warnBox {
     display: inline-block;
     background: #FBE4E1;
@@ -158,8 +158,8 @@
   @media (max-width: 480px) {
     .homeCard { width: 140px; }
   }
-  .title1 {
-    font-weight: 700; font-size: 16px; color: var(--brown);
+  .step .title1 {
+    font-weight: 700; font-size: 19px; color: var(--brown);
     background: var(--field);
     border-left: 5px solid var(--brown);
     padding: 5px 12px;
@@ -176,7 +176,14 @@
     margin: 8px 0 14px;
     break-inside: avoid;
   }
-  .flowImg { flex: 0 0 auto; width: 210px; }
+  .flowImg { flex: 0 0 auto; width: 210px; position: relative; }
+  .screenTag {
+    position: absolute; top: -10px; left: -14px; z-index: 1;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 6px;
+    background: #2F9E62; color: #fff; font-weight: 700; font-size: 12px; line-height: 1;
+    box-shadow: 0 1px 3px rgba(0,0,0,.3);
+  }
   .flowImg img { width: 100%; display: block; border-radius: 8px; border: 1px solid var(--border); }
   .flowImgCap { flex: 0 0 auto; width: 210px; align-self: center; text-align: center; }
   .flowImgCap img { width: 100%; display: block; border-radius: 8px; border: 1px solid var(--border); }
@@ -193,7 +200,7 @@
   .numBadge {
     display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center;
     width: 22px; height: 22px; border-radius: 50%;
-    background: var(--brown); color: #fff; font-weight: 700; font-size: 12px;
+    background: var(--brown); color: #fff; font-weight: 700; font-size: 12px; line-height: 1;
   }
   @media (max-width: 480px) {
     .flowImg { width: 150px; }
@@ -218,21 +225,22 @@
     .flowImgCap .cap { font-size: 13px; }
     .flowRow { margin: 16px 0 32px; gap: 12px; }
     .flowText, .flowTextRow, .step p { font-size: 13.5px; line-height: 1.55; }
-    .title1 { margin: 20px 0 13px; font-size: 15.5px; padding: 4px 12px; }
+    .step .title1 { margin: 20px 0 13px; font-size: 19px; padding: 4px 12px; }
     .sub1 { margin: 12px 0 6px 14px; font-size: 12.5px; }
     .subDetail { font-size: 12.5px; margin-left: 14px; }
     .smallText { font-size: 12.5px; }
     .numBadge { width: 25px; height: 25px; font-size: 13.5px; }
+    .screenTag { width: 24px; height: 24px; font-size: 13px; top: -9px; left: -16px; }
     .btnSample { font-size: 14px; padding: 6px 13px; }
-    .flowDown { margin: 36px 0; font-size: 20px; }
-    .detailImg { width: 150px; }
-    #irregRow1 { margin-top: 0px !important; }
-    #irregRow2 { margin-top: 0px !important; }
+    .flowDown { margin: 4px 0; font-size: 20px; }
+    .detailImg { width: 85px; }
+    #irregRow1 { margin-top: 29px !important; }
+    #irregRow2 { margin-top: -3px !important; }
     #reimbRow1 { margin-top: 0px !important; }
     #reimbRow2 { margin-top: 0px !important; }
-    #fixRow1 { margin-top: 4px !important; }
-    #fixRow2 { margin-top: 46px !important; }
-    #confirmRow1 { margin-top: 82px !important; }
+    #fixRow1 { margin-top: 100px !important; }
+    #confirmRow1 { margin-top: 72px !important; }
+    #detailCancelNote { margin-top: 19px !important; }
   }
 </style>
 </head>
@@ -240,7 +248,10 @@
 <div class="sheet">
   <div class="step iconPage">
     <h1 style="margin:0 0 10px;">清掃出勤管理 — 使い方</h1>
-    <p class="title1" style="margin-top:0;">・QRコードの読み取り方(iPhoneの場合)</p>
+    <p class="title1" style="margin-top:0; display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+      <span>QRコードの読み取り方(iPhoneの場合)</span>
+      <span style="font-size:14px; color:var(--brown); font-weight:700;">初期設定　１</span>
+    </p>
 
     <div class="flowRow" style="margin:0 0 16px 16px;">
       <div class="qrImgBox" style="width:300px; height:400px;"><img src="qr-iphone1.png" alt="iPhoneのカメラでQRコードを読み取る"></div>
@@ -261,7 +272,10 @@
 
   <div class="step iconPage">
     <h1 style="margin:0 0 10px;">清掃出勤管理 — 使い方</h1>
-    <p class="title1" style="margin-top:0;">・QRコードの読み取り方(Androidの場合)</p>
+    <p class="title1" style="margin-top:0; display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+      <span>QRコードの読み取り方(Androidの場合)</span>
+      <span style="font-size:14px; color:var(--brown); font-weight:700;">初期設定　１</span>
+    </p>
 
     <div class="flowRow" style="margin:0 0 10px 16px;">
       <div class="qrImgBox" style="width:245px; height:104px;"><img src="qr-android1.png" alt="Googleのカメラのマークをタップ"></div>
@@ -287,108 +301,104 @@
     <div style="text-align:center;"><p class="warnBox">※ うまく読み取れない場合は、事務所までご連絡ください。</p></div>
   </div>
 
-  <div class="step iconPage">
-    <p class="title1" style="margin-top:0;">・ホーム画面に追加(iPhoneの場合)</p>
-    <div class="homeGrid" style="margin:0 0 18px;">
-      <div class="homeCard" style="width:160px;">
-        <div class="homeImgWrap"><span class="homeNum">1</span><img src="home-step1.png" alt="画面いちばん下の三本線メニュー"></div>
-        <div class="cap">画面を一番下までスクロールし、三本線のメニューをタップ。</div>
-      </div>
-      <div class="homeCard" style="width:160px;">
-        <div class="homeImgWrap"><span class="homeNum">2</span><img src="home-step2.png" alt="メニューの共有をタップ"></div>
-        <div class="cap">メニューが出たら「共有」をタップ。</div>
-      </div>
+  <div class="step iconPage" style="padding:14px 14px;">
+    <p class="title1" style="margin-top:0; margin-bottom:36px; display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+      <span>ホーム画面に追加(iPhoneの場合)</span>
+      <span style="font-size:14px; color:var(--brown); font-weight:700;">初期設定　２</span>
+    </p>
+    <div class="flowRow" style="margin:0 0 36px 32px; gap:8px;">
+      <div class="homeImgWrap" style="flex:0 0 auto; width:200px;"><span class="homeNum">1</span><img src="home-step1.png" alt="画面いちばん下の三本線メニュー"></div>
+      <div class="flowText" style="flex:0 0 82px; font-size:16px;">画面を一番下までスクロールし、三本線のメニューをタップ。</div>
+      <div class="homeImgWrap" style="flex:0 0 auto; width:200px;"><span class="homeNum">2</span><img src="home-step2.png" alt="メニューの共有をタップ"></div>
+      <div class="flowText" style="flex:0 0 82px; font-size:16px;">メニューが出たら「共有」をタップ。</div>
     </div>
-    <div class="homeGrid" style="margin:0 0 18px;">
-      <div class="homeCard" style="width:160px;">
-        <div class="homeImgWrap"><span class="homeNum">3</span><img src="home-step3.png" alt="共有シートでホーム画面に追加をタップ"></div>
-        <div class="cap">下にスクロールして「ホーム画面に追加」をタップ。</div>
-      </div>
-      <div class="homeCard" style="width:160px;">
-        <div class="homeImgWrap"><span class="homeNum">4</span><img src="home-step4.png" alt="ウェブアプリとして開くをオフにして追加ボタンをタップ"></div>
-        <div class="cap">確認画面が出たら、<span class="warnText">「ウェブアプリとして開く」を必ずオフにしてから</span>、右上の「追加」をタップ。(オンのままだと正しく開けません)</div>
-      </div>
+    <div class="flowRow" style="margin:0 0 36px 32px; gap:8px;">
+      <div class="homeImgWrap" style="flex:0 0 auto; width:200px;"><span class="homeNum">3</span><img src="home-step3.png" alt="共有シートでホーム画面に追加をタップ"></div>
+      <div class="flowText" style="flex:0 0 82px; font-size:16px;">下にスクロールして「ホーム画面に追加」をタップ。</div>
+      <div class="homeImgWrap" style="flex:0 0 auto; width:200px;"><span class="homeNum">4</span><img src="home-step4.png" alt="ウェブアプリとして開くをオフにして追加ボタンをタップ"><p class="warnText" style="font-size:12.5px; text-align:center; margin:4px 0 0; line-height:1.4;">(オンのままだと正しく開けません)</p></div>
+      <div class="flowText" style="flex:0 0 82px; font-size:16px;">確認画面が出たら、<span class="warnText">「ウェブアプリとして開く」を必ずオフにしてから</span>、右上の「追加」をタップ。</div>
     </div>
-    <div class="homeDone">
-      <div class="homeImgWrap" style="width:160px;"><span class="homeNum">5</span><img src="home-step5.png" alt="ホーム画面に追加されたアイコン"></div>
+    <div class="homeDone" style="margin-left:32px; margin-top:18px;">
+      <div class="homeImgWrap" style="width:200px;"><span class="homeNum">5</span><img src="home-step5.png" alt="ホーム画面に追加されたアイコン"></div>
       <div class="homeDoneText">
-        <div class="doneBadge">✅ これで完成です</div>
-        <p>ホーム画面にアイコンが追加されました。次回からはこちらをタップしてください。</p>
+        <div class="doneBadge" style="font-size:17px;">✅ これで完成です</div>
+        <p style="font-size:16px;">ホーム画面にアイコンが追加されました。次回からはこちらをタップしてください。</p>
       </div>
     </div>
+    <div style="text-align:center; margin-top:18px;"><p class="warnBox">※ ホームに表示されたアイコンをタップしても表示されない場合は、一度ホームに追加したアイコンを削除し、もう一度最初からやり直してください。</p></div>
   </div>
 
-  <div class="step iconPage">
-    <p class="title1" style="margin-top:0;">・ホーム画面に追加(Androidの場合)</p>
-    <div class="homeGrid" style="margin:0 0 6px;">
-      <div class="homeCard" style="width:144px;">
-        <div class="homeImgWrap"><span class="homeNum">1</span><img src="android-step1.png" alt="画面右上の3点メニューをタップ"></div>
-        <div class="cap">画面右上の「⋮」(3点メニュー)をタップ。</div>
-      </div>
-      <div class="homeCard" style="width:144px;">
-        <div class="homeImgWrap"><span class="homeNum">2</span><img src="android-step1-menu.png" alt="下にスクロールしてホーム画面に追加をタップ"></div>
-        <div class="cap"><span class="warnText">下にスクロールして</span>「ホーム画面に追加」を探し、タップ。</div>
-      </div>
+  <div class="step iconPage" style="padding:14px 14px;">
+    <p class="title1" style="margin-top:0; margin-bottom:36px; display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+      <span>ホーム画面に追加(Androidの場合)</span>
+      <span style="font-size:14px; color:var(--brown); font-weight:700;">初期設定　２</span>
+    </p>
+    <div class="flowRow" style="margin:0 0 36px 32px; gap:8px;">
+      <div class="homeImgWrap" style="flex:0 0 auto; width:200px;"><span class="homeNum">1</span><img src="android-step1.png" alt="画面右下の3点メニューをタップ"></div>
+      <div class="flowText" style="flex:0 0 82px; font-size:16px;">画面右下の「⋮」(3点メニュー)をタップ。</div>
+      <div class="homeImgWrap" style="flex:0 0 auto; width:200px;"><span class="homeNum">2</span><img src="android-step1-menu.png" alt="下にスクロールしてホーム画面に追加をタップ"></div>
+      <div class="flowText" style="flex:0 0 82px; font-size:16px;"><span class="warnText">下にスクロールして</span>「ホーム画面に追加」を探し、タップ。</div>
     </div>
-    <div class="homeGrid" style="margin:0 0 6px;">
-      <div class="homeCard" style="width:144px;">
-        <div class="homeImgWrap"><span class="homeNum">3</span><img src="android-step2.png" alt="ショートカットを作成をタップ"></div>
-        <div class="cap">「ショートカットを作成」をタップ。</div>
-      </div>
-      <div class="homeCard" style="width:144px;">
-        <div class="homeImgWrap"><span class="homeNum">4</span><img src="android-step3.png" alt="追加ボタンをタップ"></div>
-        <div class="cap">名前を確認して「追加」をタップ。(機種によっては「ホーム画面に追加しました」の表示が出ることもあります)</div>
-      </div>
+    <div class="flowRow" style="margin:0 0 36px 32px; gap:8px;">
+      <div class="homeImgWrap" style="flex:0 0 auto; width:200px;"><span class="homeNum">3</span><img src="android-step2.png" alt="ショートカットを作成をタップ"></div>
+      <div class="flowText" style="flex:0 0 82px; font-size:16px;">「ショートカットを作成」をタップ。</div>
+      <div class="homeImgWrap" style="flex:0 0 auto; width:200px;"><span class="homeNum">4</span><img src="android-step3.png" alt="追加ボタンをタップ"><p class="warnText" style="font-size:12.5px; text-align:center; margin:4px 0 0; line-height:1.4;">(機種によっては「ホーム画面に追加しました」の表示が出ることもあります)</p></div>
+      <div class="flowText" style="flex:0 0 82px; font-size:16px;">名前を確認して「追加」をタップ。</div>
     </div>
-    <div class="homeDone">
-      <div class="homeImgWrap" style="width:144px;"><span class="homeNum">5</span><img src="android-step5.png" alt="ホーム画面に追加されたアイコン"></div>
+    <div class="homeDone" style="margin-left:32px; margin-top:18px;">
+      <div class="homeImgWrap" style="width:200px;"><span class="homeNum">5</span><img src="android-step5.png" alt="ホーム画面に追加されたアイコン"></div>
       <div class="homeDoneText">
-        <div class="doneBadge">✅ これで完成です</div>
-        <p>ホーム画面にアイコンが追加されました。次回からはこちらをタップしてください。</p>
+        <div class="doneBadge" style="font-size:17px;">✅ これで完成です</div>
+        <p style="font-size:16px;">ホーム画面にアイコンが追加されました。次回からはこちらをタップしてください。</p>
       </div>
     </div>
+    <div style="text-align:center; margin-top:18px;"><p class="warnBox">※ ホームに表示されたアイコンをタップしても表示されない場合は、一度ホームに追加したアイコンを削除し、もう一度最初からやり直してください。</p></div>
   </div>
 
-  <div class="step iconPage">
-    <p class="title1" style="margin-top:0;">・出勤の記録</p>
+  <div class="step iconPage" style="padding:14px 14px;">
+    <p class="title1" style="margin-top:0; display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+      <span>出勤の記録</span>
+      <span style="font-size:14px; color:var(--brown); font-weight:700;">日々の使い方　１</span>
+    </p>
 
-    <div class="flowRow">
-      <div class="flowImg"><img src="flow-step1.png" alt="カレンダー画面"></div>
-      <div class="flowText">
-        <p class="sub1" style="margin:0 0 8px;">(通常出勤の場合)</p>
+    <div class="flowRow" style="margin:16px 0 42px 16px;">
+      <div class="flowImg" style="width:200px;"><img src="flow-step1.png" alt="カレンダー画面"></div>
+      <div class="flowText" style="font-size:16px;">
+        <p class="sub1" style="margin:0 0 10px; font-size:15px;">(通常出勤の場合)</p>
         <strong>① 日にちの確認</strong>
-        <span class="subDetail">開くと、その日が茶色く塗りつぶされています。<br>※ その日以前を入力する時は、該当日を押して、選んだ日が茶色く塗られていることを確認してください。</span>
+        <span class="subDetail" style="font-size:14.5px;">開くと、その日が茶色く塗りつぶされています。<br>※ その日以前を入力する時は、該当日を押して、選んだ日が茶色く塗られていることを確認してください。</span>
       </div>
     </div>
-    <div class="flowRow">
-      <div class="flowImg"><img src="flow-step2.png" alt="時間通り出勤ボタン"></div>
-      <div class="flowText" style="flex:0 0 auto;"><strong>② <span class="btnSample main">時間通り出勤</span> をタップ</strong></div>
-      <div class="flowImgCap">
+    <div class="flowRow" style="margin:16px 0 42px 16px; gap:10px;">
+      <div class="flowImg" style="width:200px;"><img src="flow-step2.png" alt="時間通り出勤ボタン"></div>
+      <div class="flowText" style="flex:0 0 auto; font-size:15px;"><strong>② <span class="btnSample main" style="font-size:15px;">時間通り出勤</span> をタップ</strong></div>
+      <div class="flowImgCap" style="width:200px;">
         <img src="flow-step3.png" alt="記録済み画面">
-        <div class="cap">✅ この画面が出ればOK!</div>
+        <div class="cap" style="font-size:16px;">✅ この画面が出ればOK!</div>
       </div>
     </div>
 
-    <div class="flowRow">
-      <div class="flowImg"><img src="flow-step2.png" alt="時間を変更して出勤・別の場所に出勤ボタン"></div>
+    <div class="flowRow" style="margin:16px 0 8px 16px;">
+      <div class="flowImg" style="width:200px;"><img src="flow-step2.png" alt="時間を変更して出勤・別の場所に出勤ボタン"></div>
       <div class="flowTextCol" style="justify-content:flex-start;">
-        <p class="sub1" style="margin:0;">(イレギュラーな場合)</p>
-        <div class="flowTextRow" id="irregRow1" style="margin-top:64px;"><span class="flowArrow">→</span><span class="smallText">いつもと時間が違ったとき(開始・終了時刻と理由を入力)</span></div>
-        <div class="flowTextRow" id="irregRow2" style="margin-top:-6px;"><span class="flowArrow">→</span><span class="smallText">いつもと違う場所に代打で出勤した場合など</span></div>
+        <p class="sub1" style="margin:0; font-size:16px;">(イレギュラーな場合)</p>
+        <div class="smallText" style="font-size:15px; margin:2px 0 0;"><span class="btnSample main" style="font-size:11px; padding:3px 8px;">時間通り出勤</span> の下の該当ボタンをタップ</div>
+        <div class="flowTextRow" id="irregRow1" style="margin-top:45px; font-size:15px;"><span class="flowArrow">→</span><span class="smallText" style="font-size:15px;">いつもと時間が違ったとき(開始・終了時刻と理由を入力)</span></div>
+        <div class="flowTextRow" id="irregRow2" style="margin-top:-7px; font-size:15px;"><span class="flowArrow">→</span><span class="smallText" style="font-size:15px;">いつもと違う場所に代打で出勤した場合など</span></div>
       </div>
     </div>
 
-  </div>
-
-  <div class="step iconPage">
-    <p class="title1" style="margin-top:0;">・立替金がある場合</p>
-    <div class="flowRow">
-      <div class="flowImgCap">
+    <p class="title1" style="margin-top:34px;">立替金がある場合</p>
+    <div class="flowRow" style="margin:24px 0 16px 16px;">
+      <div class="flowImgCap" style="width:190px;">
         <img src="reimb-step1.png" alt="立替金の入力ボタン">
         <div class="cap">ここをタップ</div>
       </div>
       <div class="flowArrow">→</div>
-      <div class="flowImg"><img src="reimb-step2.png" alt="金額と内容を入力"></div>
+      <div class="flowImgCap" style="width:190px;">
+        <img src="reimb-step2.png" alt="金額と内容を入力">
+        <div class="cap">ボタンを押して登録</div>
+      </div>
       <div class="flowTextCol" style="justify-content:flex-start;">
         <p style="margin:0; font-weight:700;">(例)</p>
         <div class="flowTextRow" id="reimbRow1" style="margin-top:-2px;">金額：<strong>合計した金額</strong></div>
@@ -396,52 +406,55 @@
       </div>
     </div>
 
-    <p class="title1">・記入した内容を訂正したい場合</p>
-    <p style="margin-left:16px;">訂正はできません。<span class="warnText">取り消しを押して、再度登録してください。</span></p>
-    <div class="flowRow">
-      <div class="flowImg"><img src="card-history.png" alt="取消ボタンと最近の記録"></div>
-      <div class="flowTextCol" style="justify-content:flex-start;">
-        <div class="flowTextRow" id="fixRow1" style="margin-top:1px;"><span class="numBadge">1</span><span>×ボタンで削除。</span></div>
-        <div class="flowTextRow" id="fixRow2" style="margin-top:91px;"><span class="numBadge">2</span><span>内容を確認したい時はこちらの「▶」ボタンを押すと、該当月の一覧が出ます。</span></div>
-      </div>
-    </div>
   </div>
 
   <div class="step iconPage" id="submitPage">
-    <p class="title1" style="display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-      <span>・提出方法</span>
-      <span class="warnText" style="font-size:19px;">20日までに提出</span>
+    <p class="title1" style="margin-top:0; margin-bottom:6px; display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+      <span>記入した内容を訂正したい場合</span>
+      <span style="font-size:14px; color:var(--brown); font-weight:700;">日々の使い方　２</span>
+    </p>
+    <p style="margin-left:16px; margin-bottom:5px;">訂正はできません。<span class="warnText">一度取消ボタンを押して削除してから再度登録してください。</span></p>
+    <div class="flowRow" style="margin:0 0 6px 16px;">
+      <div class="flowImg" style="width:150px;"><img src="cancel-link.png" alt="記録直後の画面の入力を間違えた場合はこちら(取消)リンク"></div>
+      <div class="flowTextCol" style="justify-content:flex-start;">
+        <div class="flowTextRow" id="fixRow1" style="margin-top:50px;"><span class="flowArrow">→</span><span class="smallText">記録した直後のこの画面で、ここをタップすると取り消せます。</span></div>
+      </div>
+    </div>
+
+    <p class="title1" style="display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:20px; margin-bottom:20px; padding:5px 16px; background:var(--brown); color:#fff; border-left:8px solid var(--ink); border-radius:0 10px 10px 0;">
+      <span>提出方法（月に１回のみ）</span>
+      <span class="warnBox" style="font-size:16px; margin-top:0;">20日までに提出</span>
     </p>
 
-    <div class="flowRow">
-      <div class="flowImg"><img src="submit-combined.png" alt="最近の記録・立替金・出勤簿提出・メモ欄"></div>
-      <div class="flowTextCol">
-        <div class="flowTextRow"><span class="numBadge">1</span><span>「▶」ボタンを押して、該当月の一覧をチェック。<img src="詳細.png" alt="該当月の一覧表示" class="detailImg"></span></div>
+    <div class="flowRow" style="margin-left:16px; margin-bottom:46px;">
+      <div class="flowImg" style="width:188px; margin-left:18px;"><span class="screenTag">①</span><img src="submit-combined.png" alt="最近の記録・立替金・出勤簿提出・メモ欄"></div>
+      <div class="flowTextCol" style="gap:4px;">
+        <div class="flowTextRow"><span class="numBadge">1</span><span>「▶」ボタンを押して、該当月の一覧をチェック。
+          <span style="display:flex; align-items:flex-start; gap:6px;">
+            <img src="詳細.png" alt="該当月の一覧表示" class="detailImg">
+            <span id="detailCancelNote" style="display:flex; align-items:flex-start; gap:4px;"><span class="flowArrow" style="font-size:16px;">→</span><span class="smallText">ここでも取消できます。</span></span>
+          </span>
+        </span></div>
         <div class="flowTextRow"><span class="numBadge">2</span><span>メモ欄で知らせたいことがある場合は、こちらに入力。</span></div>
-        <div class="flowTextRow"><span class="numBadge">3</span><span><span class="btnSample submit">出勤簿提出</span> をタップして提出<br><span class="smallText">(まだ提出完了ではありません)</span></span></div>
+        <div class="flowTextRow" style="align-items:center;"><span class="numBadge">3</span><span><span class="btnSample submit">出勤簿提出</span> をタップして提出</span></div>
+        <div class="smallText" style="margin-left:33px;">(まだ提出完了ではありません)</div>
       </div>
     </div>
-    <div class="flowDown">↓</div>
 
-    <div class="flowRow">
-      <div class="flowImg"><img src="confirm-combined.png" alt="内容の確認画面"></div>
-      <div class="flowTextCol" style="justify-content:flex-start;">
-        <div class="flowTextRow" id="confirmRow1" style="margin-top:94px;"><span class="numBadge">4</span><span>出勤日数・時間・立替金に間違いがなければ、<span class="btnSample submit">はい、提出する</span> をタップ。</span></div>
+    <div class="flowRow" style="margin-left:16px; margin-bottom:46px;">
+      <div class="flowImg" style="width:188px; margin-left:18px;"><span class="screenTag">②</span><img src="confirm-combined.png" alt="内容の確認画面"></div>
+      <div class="flowTextCol" style="justify-content:flex-start; gap:10px;">
+        <div class="flowTextRow" id="confirmRow1" style="margin-top:94px; align-items:center;"><span class="numBadge">4</span><span>合計内容に間違いがなければ <span class="btnSample submit">はい、提出する</span> をタップ</span></div>
+        <div class="flowTextRow smallText"><span class="numBadge">※</span><span>違っている場合は、戻って確認してください。</span></div>
       </div>
     </div>
-    <div class="flowTextRow smallText" style="margin:6px 0 0;"><span class="numBadge">※</span><span>違っている場合は、戻って確認してください。</span></div>
-    <div class="flowDown">↓</div>
 
-    <div class="flowRow">
-      <div class="flowImg"><img src="confirm-step2.png" alt="提出済みの表示"></div>
+    <div class="flowRow" style="margin-left:16px; margin-bottom:44px;">
+      <div class="flowImg" style="width:188px; margin-left:18px;"><span class="screenTag">③</span><img src="confirm-step2.png" alt="提出済みの表示"></div>
       <div class="flowText"><strong>✅ この画面が出れば提出完了!</strong></div>
     </div>
 
-    <p class="warnText" style="margin-top:32px;">※ 提出完了後は訂正できません。訂正したい場合は、事務所まで連絡ください。</p>
-
-    <div class="footer">
-      わからないことがあれば、いつでも事務所までお問い合わせください。
-    </div>
+    <div style="text-align:center; margin-top:14px;"><p class="warnBox">※ 提出完了後は訂正できません。訂正したい場合は、事務所まで連絡ください。</p></div>
   </div>
 </div>
 </body>
