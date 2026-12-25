@@ -797,7 +797,8 @@ function renderAssignments() {
       : '(スケジュール不明)';
     return `
     <div class="row">
-      <div class="name">${a.employees?.name ?? '?'} × ${label}</div>
+      <div class="name">${a.employees?.name ?? '?'} × ${label}${a.filemaker_code ? ` <span class="flag">コード:${a.filemaker_code}</span>` : ''}</div>
+      <button class="btn btn-small" onclick="editAssignmentCode('${a.id}')">コード</button>
       <button class="btn btn-danger btn-small" onclick="deleteAssignment('${a.id}')">削除</button>
     </div>
   `;
@@ -963,6 +964,17 @@ async function deleteAssignment(id) {
   loadAll();
 }
 
+// 1人が複数の場所で働いていて、場所によって時給が違う等の理由でCSV書き出しの
+// コードを場所ごとに分けたい場合に使う(通常は空欄のままでOK)
+async function editAssignmentCode(id) {
+  const current = assignments.find((a) => a.id === id)?.filemaker_code || '';
+  const code = prompt('この担当(場所)専用のファイルメーカー用コードを入力してください。\n空欄にすると、通常の従業員コードがCSV書き出しで使われます。\n(1人が複数の場所で働いていて、場所ごとにコードを分けたい場合だけ入力)', current);
+  if (code === null) return;
+  const { error } = await sb.from('assignments').update({ filemaker_code: code.trim() || null }).eq('id', id);
+  if (error) { alert('更新できませんでした: ' + error.message); return; }
+  loadAll();
+}
+
 function copyLink(slug) {
   const link = personalLink(slug);
   navigator.clipboard.writeText(link).then(() => alert('リンクをコピーしました')).catch(() => prompt('コピーしてください', link));
@@ -1109,6 +1121,15 @@ function stripCodePrefix(code) {
   return (code || '').replace(/^[A-Za-z]+/, '');
 }
 
+// 1人が複数の場所で働いていて、場所によって時給が違う等の理由でファイルメーカー側の
+// コードを場所ごとに分けたい場合、「担当」にその場所専用のコード(filemaker_code)を
+// 設定できる。設定されていれば従業員コードの代わりにそちらをCSV出力で使う。
+// 通常(1か所勤務)の人は何も設定不要で、今まで通り従業員コードがそのまま使われる。
+function codeOverrideFor(employeeId, locationId) {
+  const a = assignments.find((x) => x.employee_id === employeeId && x.location_schedules?.location_id === locationId && x.filemaker_code);
+  return a ? a.filemaker_code : null;
+}
+
 function csvEscape(v) {
   const s = String(v ?? '');
   if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
@@ -1157,7 +1178,7 @@ function exportDailyCsv() {
         }
       }
       return [
-        stripCodePrefix(r.employees?.code),
+        stripCodePrefix(codeOverrideFor(r.employee_id, r.location_id) || r.employees?.code),
         r.employees?.name ?? '',
         stripCodePrefix(r.locations?.code),
         r.locations?.name ?? '',
@@ -1177,7 +1198,7 @@ function exportSummaryCsv() {
   if (summaryRows.length === 0) { alert('この期間の記録がありません'); return; }
   const header = ['従業員コード', '従業員名', '場所コード', '場所名', '出勤日数', '合計時間', '立替金合計', '確認', '備考'];
   const rows = summaryRows.map((e) => [
-    stripCodePrefix(e.code),
+    stripCodePrefix(codeOverrideFor(e.employeeId, e.locationId) || e.code),
     e.name,
     stripCodePrefix(e.locationCode),
     e.location,
