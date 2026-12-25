@@ -429,14 +429,7 @@ function slugify() {
 }
 
 function personalLink(slug) {
-  // 2026-12-24: 1台のスマホに複数人分のホーム画面アイコンを追加すると、OSが同じアプリと
-  // みなして混同する問題への対応。index.html?e=<slug>(クエリ文字列)ではなく、
-  // /e/<slug> というパスを使う(実ファイルはなく、404.htmlの仕組みで表示される。
-  // index.htmlの冒頭コメント参照)。これにより従業員ごとにURLのパスが異なり、
-  // ホーム画面アイコンのscope/start_urlも人ごとに区別される。
-  // スラッグの一覧がどこにも(リポジトリにも)書き出されない点が、ファイルを
-  // 人ごとに生成する方式との違い。
-  return window.location.href.replace(/admin\.html.*$/, '') + 'e/' + slug;
+  return window.location.href.replace(/admin\.html.*$/, 'index.html') + '?e=' + slug;
 }
 
 // コード番号の昇順で並べる(文字列として比べると "E2" が "E10" より後ろに来てしまうため、

@@ -4,12 +4,6 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>清掃出勤管理</title>
-<!-- 個別リンク(/e/<slug>)は404.html経由でこのファイルと同じ内容が「そのパスのまま」
-     表示される(実ファイルはない)。この場合、相対パスの基準ディレクトリが
-     /seisou-shukkin/e/ になってしまい、supabase-config.js等が読み込めなくなるため、
-     常に本来のサイトルートを基準にするよう<base>で固定している。
-     リポジトリ名を変更した場合はここも合わせて変更すること。 -->
-<base href="/seisou-shukkin/" />
 <link rel="manifest" id="manifestLink" href="manifest.json" />
 <link rel="icon" href="favicon-32.png" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
@@ -18,32 +12,27 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="出勤管理" />
 <script>
-  // ホーム画面に追加したとき、自分専用のリンクがそのままstart_urlになるよう、
-  // manifestを個人ごとに差し替える(Androidの「ホーム画面に追加」はmanifestの
-  // start_urlを使うため)。
+  // ホーム画面に追加したとき、自分専用のリンク(?e=...付き)がそのまま
+  // start_urlになるよう、manifestを個人ごとに差し替える(Androidの
+  // 「ホーム画面に追加」はmanifestのstart_urlを使うため)。
   // (iPhoneでも「リンクが正しくない」エラーが起きたことがあったが、
   // 原因はmanifestではなく、追加時の確認画面にある「ウェブアプリとして
   // 開く」トグルがオンのままだったこと。この場合はオフにしてから
   // 追加すれば正しく開ける。guide.htmlにその手順を明記済み。)
-  // scope/idをURLのパス単位(例: /e/<slug>)で分けているのは、1台のスマホに複数人分の
-  // ホーム画面アイコンを追加すると、OSが「同じサイトの同じアプリ」とみなして混同して
-  // しまう問題(2026-12-24発覚)を避けるため。個別リンクを/e/<slug>というパスにすることで、
-  // scope/start_url/idが人ごとに異なり、区別できる(404.htmlの仕組みで実現。下記参照)。
   (function () {
     try {
       const manifest = {
         name: '清掃出勤管理',
         short_name: '出勤管理',
-        id: location.pathname + location.search,
         start_url: location.pathname + location.search,
-        scope: location.pathname,
+        scope: location.pathname.replace(/[^/]*$/, ''),
         display: 'standalone',
         background_color: '#F5F0E5',
         theme_color: '#7c5d48',
         icons: [
-          { src: new URL('icon-192.png', document.baseURI).href, sizes: '192x192', type: 'image/png', purpose: 'any' },
-          { src: new URL('icon-512.png', document.baseURI).href, sizes: '512x512', type: 'image/png', purpose: 'any' },
-          { src: new URL('icon-512-maskable.png', document.baseURI).href, sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: new URL('icon-192.png', location.href).href, sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: new URL('icon-512.png', location.href).href, sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: new URL('icon-512-maskable.png', location.href).href, sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       };
       const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
@@ -235,21 +224,12 @@
 
 <script src="supabase-config.js"></script>
 <script>
-// 個別リンクは /e/<slug> というパスで配布する(admin.htmlのpersonalLink()参照)。
-// 実ファイルはなく、GitHub Pagesがこの404.html(index.htmlと同一内容)を
-// 「元のURLのまま」返す仕組みを利用している(詳しくは404.htmlとこのファイルの
-// 冒頭コメント参照)。このため、スラッグの一覧がリポジトリ側に残ることはない。
-// 旧方式の index.html?e=<slug> (クエリ文字列)も後方互換のため残してある。
-function slugFromPath() {
-  const m = location.pathname.match(/\/e\/([^/?#]+)\/?$/);
-  return m ? decodeURIComponent(m[1]) : null;
-}
 const params = new URLSearchParams(window.location.search);
 // Androidの「ホーム画面に追加」は、manifestのstart_urlがmanifest差し替え(上記)通りに
-// 反映されないことがある(WebAPK化の際にblob URLのmanifestが使われず、元のURLが
-// 使われてしまう端末がある)。その保険として、開いたときにslugを端末に記憶しておき、
-// パスからもクエリ文字列からも取れなかった場合はそれを使う。
-let slug = slugFromPath() || params.get('e');
+// 反映されないことがある(WebAPK化の際にblob URLのmanifestが使われず、?e=なしの
+// 元のmanifest.jsonのstart_urlが使われてしまう端末がある)。その保険として、?e=付きで
+// 開いたときにslugを端末に記憶しておき、?e=なしで開かれた場合はそれを使う。
+let slug = params.get('e');
 try {
   if (slug) {
     localStorage.setItem('employeeSlug', slug);
